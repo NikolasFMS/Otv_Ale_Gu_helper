@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Отвечает Александр Гусь — 100% Автономная версия</title>
+  <style>
+    :root {
+      --bg-yellow: #FACC15;
+      --accent-pink: #EC4899;
+      --accent-cyan: #22D3EE;
+      --accent-green: #10B981;
+      --accent-rose: #F43F5E;
+      --card-bg: #FFFFFF;
+      --border-color: #000000;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    body {
+      background-color: #FFFBEB;
+      color: #000000;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    @media (min-width: 640px) {
+      body {
+        padding: 24px;
+      }
+    }
+    .app-container {
+      width: 100%;
+      height: 100vh;
+      max-width: 440px;
+      background-color: var(--bg-yellow);
+      border: 5px solid #000;
+      box-shadow: 10px 10px 0px #000;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+    @media (min-width: 640px) {
+      .app-container {
+        height: 840px;
+        border-radius: 28px;
+      }
+    }
+    header {
+      background-color: var(--accent-cyan);
+      border-bottom: 4px solid #000;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      font-weight: 900;
+    }
+    .header-title {
+      font-size: 15px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .header-btns {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    button, input, select {
+      font-family: inherit;
+    }
+    .btn {
+      background: #fff;
+      color: #000;
+      border: 2px solid #000;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 2px 2px 0px #000;
+      transition: transform 0.05s, box-shadow 0.05s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0px 0px 0px #000;
+    }
+    .btn-pink {
+      background: var(--accent-pink);
+      color: #fff;
+    }
+    .btn-yellow {
+      background: var(--bg-yellow);
+      color: #000;
+    }
+    .btn-cyan {
+      background: var(--accent-cyan);
+      color: #000;
+    }
+    .btn-rose {
+      background: var(--accent-rose);
+      color: #fff;
+    }
+    .btn-large {
+      padding: 14px 20px;
+      font-size: 14px;
+      border-width: 3px;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0px #000;
+      width: 100%;
+    }
+    .screen {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .hidden {
+      display: none !important;
+    }
+    .card {
+      background: #fff;
+      border: 3px solid #000;
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 4px 4px 0px #000;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border: 2px solid #000;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .badge-pink { background: var(--accent-pink); color: #fff; }
+    .badge-yellow { background: var(--bg-yellow); color: #000; }
+    .badge-cyan { background: var(--accent-cyan); color: #000; }
+
+    /* Welcome screen */
+    .hero-logo {
+      width: 90px;
+      height: 90px;
+      background: var(--accent-pink);
+      border: 4px solid #000;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 54px;
+      box-shadow: 6px 6px 0px #000;
+      transform: rotate(5deg);
+      margin: 16px auto 8px auto;
+    }
+    .hero-title {
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    /* Player tag */
+    .player-tag {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: #fff;
+      border: 2px solid #000;
+      border-radius: 10px;
+      margin-bottom: 6px;
+    }
+    .player-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid #000;
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    /* Timer */
+    .timer-container {
+      background: #fff;
+      border: 3px solid #000;
+      border-radius: 12px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 3px 3px 0px #000;
+    }
+    .timer-val {
+      font-size: 22px;
+      font-weight: 900;
+      font-family: monospace;
+      color: var(--accent-rose);
+    }
+    .timer-bar {
+      height: 6px;
+      background: #E5E7EB;
+      border: 1px solid #000;
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+    .timer-fill {
+      height: 100%;
+      background: var(--accent-rose);
+      width: 100%;
+      transition: width 1s linear;
+    }
+
+    /* Questions grid */
+    .q-btn {
+      background: #fff;
+      border: 3px solid #000;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-weight: 800;
+      font-size: 11px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px #000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .q-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #000;
+    }
+    .q-btn.played {
+      background: #E5E7EB;
+      color: #6B7280;
+      border-color: #9CA3AF;
+      box-shadow: none;
+      text-decoration: line-through;
+    }
+    .q-num {
+      width: 22px;
+      height: 22px;
+      background: var(--bg-yellow);
+      border: 2px solid #000;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* Bidding box */
+    .bid-log {
+      max-height: 120px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 6px;
+      background: #F3F4F6;
+      border: 2px solid #000;
+      border-radius: 8px;
+      margin: 8px 0;
+    }
+    .bid-item {
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 50;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-content {
+      background: #fff;
+      border: 4px solid #000;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 8px 8px 0px #000;
+      width: 100%;
+      max-height: 90%;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+  </style>
+<script src="/_aistudio-iframe.js?v=2c34bde1"></script></head>
+<body>
+
+<div class="app-container">
+  <!-- Хедер -->
+  <header>
+    <div style="display:flex; align-items:center; gap:6px;">
+      <span style="font-size:18px;">🪿</span>
+      <span class="header-title" id="headerTitle">Александр Гусь</span>
+    </div>
+    <div class="header-btns">
+      <button class="btn" id="btnHeaderHistory" title="Реестр сыгранных вопросов">📚 Реестр</button>
+      <button class="btn" id="btnHeaderRules" title="Правила">❓ Правила</button>
+      <button class="btn btn-yellow" id="btnHeaderMenu" title="Главное меню">В меню</button>
+    </div>
+  </header>
+
+  <!-- 1. ЭКРАН ПРИВЕТСТВИЯ -->
+  <div class="screen" id="screenWelcome">
+    <div class="hero-logo">🪿</div>
+    <h1 class="hero-title">Отвечает<br><span style="color:var(--accent-pink)">Александр Гусь</span></h1>
+    <div style="text-align:center;">
+      <span class="badge badge-cyan" style="font-size:11px; padding:4px 10px;">100% Оффлайн • Без Интернета</span>
+    </div>
+
+    <div class="card" style="margin-top:8px; font-size:12px; font-weight:700; line-height:1.5;">
+      «How Dare You?» — викторина на блеф, ставки и числовую интуицию!
+      В базе <strong style="color:var(--accent-pink);">60 категорий (360 вопросов)</strong>, встроенный таймер и полная защита от перезагрузки.
+    </div>
+
+    <!-- Кнопка продолжить партию (если есть сохраненное состояние) -->
+    <button class="btn btn-pink btn-large hidden" id="btnResumeGame">
+      ▶️ Продолжить текущую партию
+    </button>
+
+    <button class="btn btn-yellow btn-large" id="btnStartSetup">
+      🎮 Новая игра
+    </button>
+
+    <button class="btn btn-cyan btn-large" id="btnOpenHistory">
+      📚 Реестр и история вопросов (<span id="historyCount">0</span>)
+    </button>
+
+    <button class="btn btn-large" id="btnOpenDecks">
+      🗂️ Библиотека колод (60 категорий)
+    </button>
+
+    <div style="margin-top:auto; font-size:10px; font-weight:900; text-align:center; color:#555;">
+      💾 Сохранение активно • Защита от F5 включена
+    </div>
+  </div>
+
+  <!-- 2. ЭКРАН НАСТРОЙКИ ИГРОКОВ -->
+  <div class="screen hidden" id="screenSetup">
+    <div class="card">
+      <h2 style="font-size:16px; font-weight:900; text-transform:uppercase; margin-bottom:8px;">Игроки (от 2 до 8)</h2>
+      <div id="setupPlayerList"></div>
+      
+      <div style="display:flex; gap:6px; margin-top:8px;">
+        <input type="text" id="newPlayerName" placeholder="Имя игрока..." style="flex:1; padding:8px 12px; border:2px solid #000; border-radius:8px; font-weight:700; font-size:12px;">
+        <button class="btn btn-cyan" id="btnAddPlayer">+ Добавить</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:13px; font-weight:900; text-transform:uppercase; margin-bottom:6px;">Режим игры:</h3>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-pink" id="btnModeNormal" style="flex:1;">Обычный</button>
+        <button class="btn" id="btnModeAdvanced" style="flex:1;">Продвинутый 🔥</button>
+      </div>
+      <p style="font-size:10px; font-weight:700; color:#555; margin-top:6px;" id="modeDesc">
+        Классические правила: ставки только растут («ВВЕРХ»), спор выигрывает либо назвавший, либо усомнившийся.
+      </p>
+    </div>
+
+    <button class="btn btn-pink btn-large" id="btnLaunchGame" style="margin-top:auto;">
+      🚀 Начать битву
+    </button>
+  </div>
+
+  <!-- 3. ИГРОВОЙ ЭКРАН: ВЫБОР КАТЕГОРИИ -->
+  <div class="screen hidden" id="screenCategorySelect">
+    <div style="text-align:center; margin-bottom:4px;">
+      <span class="badge badge-pink">Новый раунд</span>
+      <h2 style="font-size:18px; font-weight:900; text-transform:uppercase; margin-top:4px;">Выберите тему карты</h2>
+    </div>
+
+    <div id="categoryDraftList" style="display:flex; flex-direction:column; gap:8px;"></div>
+  </div>
+
+  <!-- 4. ИГРОВОЙ ЭКРАН: ВЫБОР ВОПРОСА -->
+  <div class="screen hidden" id="screenQuestionSelect">
+    <div class="card" style="background:var(--accent-cyan);">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="badge badge-yellow" id="currentCardCategory">Категория</span>
+        <span style="font-size:11px; font-weight:900;" id="penaltyLimitLabel">Лимит штрафов: 4</span>
+      </div>
+      <p style="font-size:11px; font-weight:700; margin-top:4px;">Выберите один из 6 вопросов:</p>
+    </div>
+
+    <div id="questionsGrid" style="display:flex; flex-direction:column; gap:6px;"></div>
+
+    <div id="scoreBoardMini" class="card" style="margin-top:auto; padding:8px;"></div>
+  </div>
+
+  <!-- 5. ИГРОВОЙ ЭКРАН: ТОРГИ (BIDDING) -->
+  <div class="screen hidden" id="screenBidding">
+    <div class="card" style="padding:10px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="badge badge-yellow" id="biddingCategory">Категория</span>
+        <span class="badge badge-pink" id="bidDirectionBadge">ВВЕРХ ↗</span>
+      </div>
+      <p id="biddingQuestionText" style="font-size:13px; font-weight:900; margin-top:6px; line-height:1.3;"></p>
+    </div>
+
+    <!-- Таймер 30 секунд -->
+    <div class="timer-container">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="font-size:16px;">⏱️</span>
+        <span class="timer-val" id="timerDisplay">30</span>
+      </div>
+      <div style="display:flex; gap:4px;">
+        <button class="btn" id="btnTimerToggle">Пауза</button>
+        <button class="btn" id="btnTimerReset">Сброс</button>
+      </div>
+    </div>
+    <div class="timer-bar"><div class="timer-fill" id="timerFill"></div></div>
+
+    <!-- Текущий ходящий -->
+    <div class="card" style="background:#FFF;">
+      <div style="font-size:10px; font-weight:900; text-transform:uppercase; color:#666;">Сейчас ходит:</div>
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-top:2px;">
+        <span id="activePlayerName" style="font-size:15px; font-weight:900;">Игрок</span>
+        <span id="lastBidInfo" style="font-size:12px; font-weight:800; color:var(--accent-pink);">Ставок нет</span>
+      </div>
+    </div>
+
+    <!-- История ставок в вопросе -->
+    <div class="bid-log" id="bidLog"></div>
+
+    <!-- Форма ставки -->
+    <div style="display:flex; flex-direction:column; gap:6px;">
+      <div style="display:flex; gap:6px;">
+        <input type="number" id="bidInput" placeholder="Ваша ставка..." style="flex:1; padding:10px; border:3px solid #000; border-radius:10px; font-size:16px; font-weight:900;">
+        <button class="btn btn-yellow" id="btnSubmitBid" style="font-size:13px; padding:0 16px;">Сделать ставку</button>
+      </div>
+
+      <!-- Быстрые кнопки -->
+      <div style="display:flex; gap:4px;">
+        <button class="btn" onclick="quickAddBid(1)" style="flex:1;">+1</button>
+        <button class="btn" onclick="quickAddBid(5)" style="flex:1;">+5</button>
+        <button class="btn" onclick="quickAddBid(10)" style="flex:1;">+10</button>
+        <button class="btn" onclick="quickAddBid(50)" style="flex:1;">+50</button>
+        <button class="btn" onclick="quickAddBid(100)" style="flex:1;">+100</button>
+      </div>
+
+      <!-- Кнопка бросить вызов -->
+      <button class="btn btn-pink btn-large" id="btnChallenge" style="margin-top:4px;">
+        🪿 ОТВЕЧАЕТ АЛЕКСАНДР ГУСЬ! (ВЫЗОВ)
+      </button>
+
+      <!-- Продвинутые опции (Смена направления и точное попадание) -->
+      <div id="advancedControls" style="display:none; gap:6px;">
+        <button class="btn btn-cyan" id="btnToggleDirection" style="flex:1;">Сменить на ВНИЗ ↘</button>
+        <button class="btn btn-yellow" id="btnExactMatch" style="flex:1;">🎯 Точное попадание!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. ЭКРАН РАЗРЕШЕНИЯ СПОРА (РЕЗУЛЬТАТЫ) -->
+  <div class="screen hidden" id="screenResolved">
+    <div class="card" style="text-align:center; padding:16px;">
+      <span class="badge badge-pink">Вердикт Александра Гуся</span>
+      
+      <div style="margin:12px 0;">
+        <div style="font-size:11px; font-weight:900; text-transform:uppercase; color:#666;">Правильный ответ:</div>
+        <div style="font-size:42px; font-weight:900; color:var(--accent-pink);" id="resolvedActualAnswer">0</div>
+      </div>
+
+      <div class="card" style="background:#F3F4F6; margin-bottom:12px;" id="resolvedReasonBox">
+        <p style="font-size:12px; font-weight:800;" id="resolvedReasonText"></p>
+      </div>
+
+      <!-- Комментарий Александра Гуся -->
+      <div class="card" style="background:var(--accent-cyan); text-align:left;">
+        <div style="font-size:10px; font-weight:900; text-transform:uppercase;">Александр Гусь комментирует:</div>
+        <p style="font-size:11px; font-weight:800; font-style:italic; margin-top:2px;" id="resolvedCommentText"></p>
+      </div>
+    </div>
+
+    <!-- Скорборд участников после раунда -->
+    <div class="card" id="resolvedPlayersList" style="padding:10px;"></div>
+
+    <button class="btn btn-pink btn-large" id="btnNextQuestion" style="margin-top:auto;">
+      ✅ Продолжить раунд
+    </button>
+  </div>
+
+  <!-- 7. ЭКРАН ЗАВЕРШЕНИЯ КАРТЫ -->
+  <div class="screen hidden" id="screenGameOver">
+    <div class="card" style="text-align:center; padding:20px;">
+      <div style="font-size:48px; margin-bottom:8px;">🏆</div>
+      <h2 style="font-size:22px; font-weight:900; text-transform:uppercase;">Раунд завершен!</h2>
+      <p style="font-size:12px; font-weight:700; margin-top:4px;" id="gameOverCardDesc"></p>
+
+      <div class="card" style="margin-top:12px; text-align:left;" id="gameOverResults"></div>
+
+      <button class="btn btn-pink btn-large" id="btnNewRoundFromGameOver" style="margin-top:16px;">
+        🔄 Выбрать новую категорию
+      </button>
+    </div>
+  </div>
+
+  <!-- 8. ЭКРАН РЕЕСТРА ПРОЧИТАННЫХ ВОПРОСОВ -->
+  <div class="screen hidden" id="screenHistory">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h2 style="font-size:15px; font-weight:900; text-transform:uppercase;">Реестр вопросов</h2>
+      <button class="btn btn-rose" id="btnClearHistory">🗑️ Сбросить всё</button>
+    </div>
+
+    <input type="text" id="historySearch" placeholder="Поиск по вопросу или категории..." style="padding:8px 12px; border:2px solid #000; border-radius:8px; font-size:12px; font-weight:700;">
+
+    <div id="historyItemsList" style="display:flex; flex-direction:column; gap:8px; flex:1; overflow-y:auto;"></div>
+
+    <button class="btn btn-large" id="btnCloseHistory">⬅️ Назад в меню</button>
+  </div>
+
+  <!-- 9. ЭКРАН БИБЛИОТЕКИ КОЛОД -->
+  <div class="screen hidden" id="screenDecks">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h2 style="font-size:15px; font-weight:900; text-transform:uppercase;">Колоды (60 тем)</h2>
+      <button class="btn" id="btnCloseDecks">Закрыть</button>
+    </div>
+    <div id="decksListContainer" style="display:flex; flex-direction:column; gap:6px; flex:1; overflow-y:auto;"></div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО ПРАВИЛ -->
+  <div class="modal-overlay hidden" id="rulesModal">
+    <div class="modal-content">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 style="font-size:16px; font-weight:900; text-transform:uppercase;">Правила игры</h2>
+        <button class="btn" onclick="document.getElementById('rulesModal').classList.add('hidden')">✖</button>
+      </div>
+      <div style="font-size:11px; font-weight:700; line-height:1.5; display:flex; flex-direction:column; gap:8px;">
+        <p><strong>Цель игры:</strong> Не набрать штрафных очков больше лимита (обычно 4 или 5). Победит тот, кто останется с наименьшим числом штрафов!</p>
+        <p><strong>1. Вопрос:</strong> Выбирается карточка и один из 6 вопросов с числовым ответом.</p>
+        <p><strong>2. Торги:</strong> Первый игрок называет число. Следующий должен либо назвать БОЛЬШЕЕ число, либо сказать «Отвечает Александр Гусь!», если не верит, что реальное число столь велико.</p>
+        <p><strong>3. Вызов:</strong> Если брошен вызов, открывается правильный ответ:
+          <br>• Если последняя ставка <strong>меньше или равна</strong> ответу — ошибся усомнившийся (получает штраф).
+          <br>• Если ставка <strong>превысила</strong> реальный ответ — ошибся назвавший ставку (получает штраф).
+        </p>
+        <p><strong>Продвинутый режим:</strong> Позволяет менять направление ставок («ВНИЗ») и делать ставки на сторону спора (Side-Bets).</p>
+      </div>
+      <button class="btn btn-pink btn-large" onclick="document.getElementById('rulesModal').classList.add('hidden')">Понятно!</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// --- БАЗА КАРТ (60 КАТЕГОРИЙ, 360 ВОПРОСОВ) ---
+const DEFAULT_CARDS = [{"id":1,"category":"Сердце","penalties":4,"questions":[{"text":"Насколько часто бьётся сердце у колибри? (уд/мин)","answer":"1000","comment":"Но есть животные и с более быстрым пульсом: у этрусской землеройки сердце может пульсировать до 1511 ударов в минуту."},{"text":"Максимальный вес сердца африканского слона. (кг)","answer":"21","comment":"А кровеносные сосуды могут быть длиной до 3 метров."},{"text":"Рекордный срок продолжительности жизни после пересадки сердца. (лет)","answer":"39","comment":"В 2021 году рекордсменом был признан голландец Альберт Свицер, проживающий с новым сердцем с 1984 года."},{"text":"Минимальный вес сердца взрослого человека. (г)","answer":"250","comment":"Женское сердце весит от 250 до 320 г, а мужское — от 300 до 360."},{"text":"Сколько длилась самая продолжительная остановка сердца с удачным исходом? (мин.)","answer":"522","comment":"Они случились с Джаклин Томас и отмечены в книге рекордов Гиннесса как просто «Рождественское чудо»."},{"text":"Сколько сердец у барозавра, согласно наиболее популярной теории?","answer":"8","comment":"Они относились к числу самых крупных животных, когда-либо существовавших на свете."}]},{"id":2,"category":"Олимпийские игры","penalties":4,"questions":[{"text":"Сколько стран участвует во всех летних Олимпийских играх начиная с 1896 года?","answer":"5","comment":"Греция, Австралия, Франция, Великобритания и Швейцария."},{"text":"Олимпийский рекорд по прыжкам в высоту. (см)","answer":"245","comment":"Рекорд установлен кубинцем Хавьером Сотомайором в 1993 году."},{"text":"Сколько олимпийских медалей у пловца Майкла Фелпса?","answer":"28","comment":"23 золотых, 3 серебряных и 2 бронзовых."},{"text":"Сколько лет было самому пожилому олимпийскому спортсмену?","answer":"72","comment":"Оскар Сван участвовал в соревнованиях по стрельбе в 1920 году."},{"text":"Сколько видов спорта было представлено в летних Олимпийских играх 1896 года?","answer":"9","comment":"Победителям вручали серебряные медали, а занявшим остальные призовые места — бронзовые."},{"text":"Рекордная скорость, которую может развить пловец на дистанции 50 м. (км/ч)","answer":"8","comment":"На 2024 год обладатель рекорда — бразилец Сезар Сьелу."}]},{"id":3,"category":"Голливуд","penalties":4,"questions":[{"text":"IQ Квентина Тарантино.","answer":"160","comment":"Больше чем у 98% населения."},{"text":"Сколько персонажей пало от руки Джона Кёртиса в 40 фильмах с его участием?","answer":"527","comment":"Он кубинец 87 из них в возрасте 72 лет в фильме «Неудержимые 2»."},{"text":"Сколько длится фильм «Унесённые ветром»? (мин.)","answer":"238","comment":"Этот фильм входит в десятку самых длинных голливудских фильмов."},{"text":"В скольких номинациях премии «Оскар» участвовал «Титаник»?","answer":"14","comment":"Он победил в 11 номинациях."},{"text":"Какова высота буквы «H» у знака на Голливудских холмах? (м)","answer":"13","comment":"У всех букв одинаковая высота и ширина."},{"text":"Сколько мест в театре «Долби» (том самом, где проходит церемония вручения премий «Оскар»)?","answer":"3400","comment":"Он открылся на Голливудском бульваре в 2001 году."}]},{"id":4,"category":"Настольные игры","penalties":5,"questions":[{"text":"Как часто играющий белыми фигурами выигрывает в шахматы? (%)","answer":"52","comment":"Но преимущество белых в дебюте к партии между новичками сводится на нет."},{"text":"Сколько камней в традиционной игре в го?","answer":"361","comment":"В игре используется 181 чёрный и 180 белых камней го-иси."},{"text":"Сколько деревянных брусков в игре «Дженга»?","answer":"54","comment":"Рекордная высота башни в игре — 32 этажа."},{"text":"Максимальное число квадратов местности, использованное в партии в «Каркассон»? (тыс.)","answer":"10","comment":"Для этого потребовалось 139 наборов базовой игры."},{"text":"Сколько вагончиков получает каждый участник в настольной игре «Ticket to Ride»?","answer":"45","comment":"В версиях, посвящённых другим городам, вместо вагончиков могут быть автобусы (Нью-Йорк) или такси (Лондон)."},{"text":"Сколько настольных игр входило в самую большую известную коллекцию? (тыс.)","answer":"20","comment":"Она принадлежала Кену Фондароу, американскому разработчику настольных игр."}]},{"id":5,"category":"Любовь","penalties":5,"questions":[{"text":"Скольких женщин завоевал Дон Жуан?","answer":"2065","comment":"Куда больше, чем Казанова (122)."},{"text":"Какой процент одиноких мужчин верит в любовь с первого взгляда? (%)","answer":"72","comment":"А женщин всего 61%."},{"text":"Максимальный вес замочков любви на Мосту Искусств в Париже. (тонны)","answer":"45","comment":"Мэрия решила снять их в 2014 году, потому что участок Моста Искусств обрушился под их весом."},{"text":"Сколько раз слово «love» («любовь») употребляется в песнях The Beatles?","answer":"613","comment":"113 из них в песне «All You Need Is Love»."},{"text":"Сколько персонажей погибло в шекспировской пьесе «Ромео и Джульетта»?","answer":"6","comment":"Включая Ромео и Джульетту."},{"text":"Процент людей в США, которые ожидают, что на первом свидании каждый будет платить за себя. (%)","answer":"25","comment":"68% ожидают, что тот, с кем они встречаются, хотя бы предложит оплатить счёт самостоятельно."}]},{"id":6,"category":"Манга и аниме","penalties":5,"questions":[{"text":"Сколько всего серий в аниме «Наруто»?","answer":"720","comment":"220 из них — «филлеры», они раскрывают характер персонажей, но не влияют на основной сюжет."},{"text":"Сколько лет (на 2024 год) выпускается самое длинное аниме в мире?","answer":"55","comment":"Называется оно «Садзаэ-сан» и на сегодняшний день насчитывает более 7000 серий."},{"text":"Сколько времени в среднем уходит у японцев на прочтение одного тома манги (300 страниц)? (мин.)","answer":"20","comment":"В год средний японец покупает примерно 10-12 томов манги."},{"text":"Сколько собрал в прокате самый кассовый аниме-фильм? (млн $)","answer":"507","comment":"«Истребитель демонов: Поезд \"Бесконечный\"» (2020) стал самым кассовым аниме, опередив «Унесённые призраками»."},{"text":"Сколько лет Гатсу из манги «Берсерк» в первом томе?","answer":"24","comment":"Впервые как персонаж он появился в 1988 году."},{"text":"Сколько ангелов в культовом аниме-сериале «Евангелион»?","answer":"17","comment":"Включая Адама и Лилит. Изначально их было 28."}]},{"id":7,"category":"Футбол","penalties":6,"questions":[{"text":"Рекорд по голам, забитым за один профессиональный матч.","answer":"149","comment":"Одна команда забила 149 голов в свои ворота во время протеста против судейства."},{"text":"Из скольких панелей состоит современный футбольный мяч?","answer":"32","comment":"12 из них имеют пятиугольную форму, 20 — шестиугольную."},{"text":"Рекорд по показанным красным карточкам за 1 матч («Клейполе» против «Викториано Аренас»)?","answer":"36","comment":"Их получили все 22 игрока, а также запасные игроки и тренеры."},{"text":"Рекордное количество ударов пенальти в серии на 2024 год.","answer":"56","comment":"В Тель-Авиве «Димона» и «Шимшон» установили мировой рекорд, затянув серию на 50 минут."},{"text":"Рекордное число болельщиков на одном футбольном матче. (в тысячах человек)","answer":"173","comment":"Это был матч Бразилия — Уругвай на стадионе Маракана в 1950 году."},{"text":"Какого роста самый низкий профессиональный футболист в истории?","answer":"154","comment":"Это два полузащитника одного роста: поляк Марцин Гаруч и бразилец Элтон Гомес."}]},{"id":8,"category":"Япония","penalties":6,"questions":[{"text":"Какой процент территории Японии покрыт лесами?","answer":"67","comment":"Для сравнения: вся поверхностная вода страны составляет всего 0,8%."},{"text":"Сколько детей было госпитализировано после просмотра 38-й серии «Покемонов»?","answer":"685","comment":"Сразу после инцидента акции компании Nintendo, выпускавшей игры о покемонах, упали на 5%."},{"text":"Сколько подземных туннелей можно встретить в Токио на станциях метро JR East?","answer":"78","comment":"Это позволяет пассажирам перемещаться между различными станциями и линиями без выхода на поверхность."},{"text":"Сколько весил самый крупный борец сумо? (кг)","answer":"293","comment":"Орара Сатоси родился в России."},{"text":"Сколько пятибалльных землетрясений происходит в Японии ежегодно?","answer":"155","comment":"Ежегодно происходит около 3 землетрясений свыше 7 баллов по шкале Рихтера."},{"text":"Высота вулкана Фудзияма. (м)","answer":"3776","comment":"Также это спящий вулкан. Последний раз извержение происходило в 1708 году."}]},{"id":9,"category":"Растения","penalties":6,"questions":[{"text":"Высота самого высокого дерева в мире. (м)","answer":"116","comment":"Это секвойя в Калифорнии (США). Её местоположение тщательно скрывают, чтобы туристы её не повредили."},{"text":"Каков диаметр ствола Генерала Шермана, крупнейшего дерева на планете, в самом широком месте? (м)","answer":"11","comment":"Однако это не самое высокое дерево в мире: высота Генерала составляет всего 83 м."},{"text":"Сколько месяцев пустынный кактус может выживать без воды?","answer":"48","comment":"Но домашний кактус стоит поливать каждые 3-4 недели. Это разные виды!"},{"text":"Сколько осин, образующих единый организм, в роще Пандо? (тыс.)","answer":"47","comment":"Каждое из деревьев — это стебель одного растения."},{"text":"Диаметр самого крупного цветка раффлезии Арнольда. (см)","answer":"105","comment":"Этот цветок может весить до 11 кг."},{"text":"Сколько листов бумаги можно получить из средней сосны? (тыс.)","answer":"11","comment":"Ежегодно производится 400 млн тонн бумаги."}]},{"id":10,"category":"Супергерои","penalties":5,"questions":[{"text":"Сколько супергероев состояло изначально в группе «Юные Титаны»?","answer":"6","comment":"А их предводителем является Робин — первый напарник Бэтмена."},{"text":"Сколько весит Профессор Халк? (кг)","answer":"470","comment":"При этом Брюс Баннер весит всего лишь 58 кг."},{"text":"Какой длины когти Росомахи? (см)","answer":"32","comment":"У него их по 3 в каждой руке."},{"text":"Сколько лет Капитану Америке в конце фильма «Мстители: Финал»?","answer":"112","comment":"Он был заморожен в течение 66 лет, а также путешествовал во времени."},{"text":"В скольких фильмах Роберт Дауни-младший сыграл Железного человека?","answer":"10","comment":"Включая одно появление в фильме «Невероятный Халк», которое не упомянуто в титрах."},{"text":"Через сколько минут рассасывается паутина Человека-паука?","answer":"120","comment":"Питер Паркер создал паутину из обычных веществ, которые можно найти в школьном классе химии."}]},{"id":11,"category":"Дети","penalties":5,"questions":[{"text":"Насколько быстро стучит палочками самый юный рекордсмен-барабанщик А. Ю. Притиши? (уд/мин)","answer":"2370","comment":"Он установил этот рекорд в 12 лет."},{"text":"Сколько весит новорожденный европейский жеребенок? (кг)","answer":"55","comment":"Спустя два часа после рождения он уже может идти за мамой."},{"text":"Сколько видеоигр в коллекции ребенка, считающейся самой большой в мире на 2024 год?","answer":"3388","comment":"Каждая игра бережно хранится в каталогизированном реестре."},{"text":"Минимальный возраст, в котором ребенок опубликовал свою первую книгу.","answer":"5","comment":"Белла Дарк написала историю о коте Снежке, которая продалась тиражом больше 1000 копий."},{"text":"Сколько вопросов в день задает среднестатистический пятилетний мальчик?","answer":"144","comment":"А вот четырехлетние дети обоих полов — около 300."},{"text":"Согласно статистике, сколько слов знает двухлетний ребенок?","answer":"150","comment":"В возрасте трёх лет словарный запас ребенка может составлять уже из 1000 слов."}]},{"id":12,"category":"Глаза","penalties":5,"questions":[{"text":"Сколько в мире людей с карими глазами? (%)","answer":"79","comment":"Голубые глаза встречаются у 10% населения."},{"text":"Какова рекордная степень близорукости? (диоптрии)","answer":"108","comment":"Рекорд принадлежит Яну Мисковичу из Словакии."},{"text":"Рекордный размер глаз у обитателей морских глубин. (см)","answer":"28","comment":"Это глаза антарктического глубоководного кальмара, пойманного у берегов Новой Зеландии."},{"text":"Сколько процентов мужского населения Земли страдает дальтонизмом?","answer":"8","comment":"И всего лишь 0,5% женщин."},{"text":"Сколько ресниц на верхнем веке одного глаза?","answer":"125","comment":"На нижнем веке только 80."},{"text":"Рекордное количество глаз у скорпиона.","answer":"12","comment":"Хотя у большинства особей их по 8."}]},{"id":13,"category":"Насекомые","penalties":5,"questions":[{"text":"Длина самого длинного насекомого в мире. (см)","answer":"64","comment":"Это звание удерживается палочником."},{"text":"Сколько ног у гигантской сколопендры?","answer":"46","comment":"Не так много, как вы могли бы подумать, да?"},{"text":"Сколько особей самого редкого вида насекомых по максимальным расчётам живет в дикой природе?","answer":"35","comment":"Это палочники острова Лорд-Хау."},{"text":"Насколько схожи ДНК человека и плодовой мушки? (%)","answer":"60","comment":"А у шимпанзе ДНК совпадает с нашей на 99%."},{"text":"Сколько видов муравьев существует на планете Земля? (тыс.)","answer":"16","comment":"Хотя изучены далеко не все."},{"text":"Как быстро может бегать таракан? (км/ч)","answer":"5","comment":"Это второе самое быстрое бегающее насекомое после жука-скакуна."}]},{"id":14,"category":"Рекорды","penalties":5,"questions":[{"text":"Какой рекордный вес может поднять человеческий язык? (кг)","answer":"12","comment":"Этот рекорд Томаса Блэксторна известен во всем мире: он удержал крюк, на котором висели гири."},{"text":"Рекордное число яиц, которое удержал человек на тыльной стороне руки.","answer":"18","comment":"Рекорд установил Ибрагим Садек из Ирака."},{"text":"Сколько длилось самое продолжительное выпускание газов из кишечника? (сек.)","answer":"162","comment":"Первый обладатель рекорда — Бернард Клеменс из Лондона."},{"text":"Рекордное количество людей, уместившееся на одном мотоцикле.","answer":"58","comment":"Это было в Индии, и рекордсмены смогли проехать на нём 1,2 км."},{"text":"Рекордное количество ударов молнии, ударившее в одного человека за жизнь.","answer":"7","comment":"Американец Рой Салливан служил смотрителем в национальном парке."},{"text":"Рекорд по числу отжиманий на одном пальце.","answer":"124","comment":"Во время 125-го раза палец японца по имени Лили Танка сломался."}]},{"id":15,"category":"Литература","penalties":5,"questions":[{"text":"Первый тираж книги «Гарри Поттер и философский камень» в твёрдой обложке. (копий)","answer":"500","comment":"200 было продано в магазинах, 300 ушло в библиотеки."},{"text":"Высота Стены в серии романов «Песнь льда и пламени». (м)","answer":"213","comment":"А её протяжённость — 482 км."},{"text":"Сколько лет потребовалось Одиссею, чтобы вернуться домой?","answer":"10","comment":"Его узнала только его собака."},{"text":"На сколько языков переведена повесть «Маленький принц»?","answer":"535","comment":"Это самая переводимая книга после Библии."},{"text":"Сколько фактически лет Эдварду в начале саги «Сумерки»?","answer":"104","comment":"Когда Белла встречает его, ей всего 17 лет."},{"text":"Сколько глав написал Мастер из романа «Мастер и Маргарита»?","answer":"38","comment":"Столько лет было Булгакову в 1929 году, когда он начал писать свой шедевр."}]},{"id":16,"category":"Сериалы","penalties":6,"questions":[{"text":"Сколько раз в сериале «Друзья» Росс сказал фразу «У нас был перерыв»?","answer":"9","comment":"Но эта фраза повторяется не так часто, как короткий приём Джоуи «Привет, как поживаешь?»."},{"text":"Сколько людей убил своими руками Уолтер Уайт из сериала «Во все тяжкие»?","answer":"14","comment":"Джесси убил пятерых."},{"text":"Сколько в среднем стоит эпизод в финальном сезоне сериала «Игра престолов»? (млн $)","answer":"15","comment":"Каждый эпизод в первом сезоне «Дома Дракона» стоил 20 млн."},{"text":"Сколько людей выжило при крушении самолёта в сериале «Остаться в живых»?","answer":"71","comment":"А также собака по кличке Винсент."},{"text":"Сколько сотрудников было в компании «Дэндер Миффлин» в финале «Офиса»?","answer":"20","comment":"Включая сотрудника склада. Девять человек было уволено по различным причинам по ходу сериала."},{"text":"Сколько предметов реквизита для сериала «Клон» закупили в Марокко?","answer":"700","comment":"Например, роскошное свадебное платье Латифы купили в Фесе."}]},{"id":17,"category":"Паста и макароны","penalties":6,"questions":[{"text":"Сколько существует разных форм макаронных изделий?","answer":"350","comment":"Самая популярная форма — это спагетти."},{"text":"Какой процент итальянцев ест пасту каждый день? (%)","answer":"17","comment":"А 37% едят пасту раз в неделю или реже."},{"text":"Если сварить спагетти аль денте, на сколько процентов они будут состоять из воды? (%)","answer":"58","comment":"Приготовленная до полной готовности паста впитывает воду на 64%."},{"text":"Длина самой длинной в мире макаронины по версии книги рекордов Гиннесса. (м)","answer":"3776","comment":"Рекорд зарегистрирован в Японии в 2010 году."},{"text":"Какой максимальный вес может выдержать мост из 1 кг сухих макарон? (кг)","answer":"443","comment":"В конкурсах по постройке таких мостов участвуют команды студентов-инженеров со всего света."},{"text":"Сколько тефтелей было на самой большой порции спагетти в мультфильме «Леди и Бродяга»?","answer":"7","comment":"Бродяга очень романтично позволяет Леди съесть последнюю."}]},{"id":18,"category":"Видеоигры","penalties":6,"questions":[{"text":"В каком году состоялся релиз игры «Змейка»?","answer":"1998","comment":"Оригинальная «Змейка» (Snake) была выпущена для телефонов Nokia."},{"text":"Рекордная продолжительность непрерывной игры. (ч)","answer":"135","comment":"28-летний австралиец Окан Кая провёл за игрой в «Call of Duty» больше пяти дней."},{"text":"Сколько кнопок и других интерактивных элементов на контроллере для PlayStation 5?","answer":"19","comment":"Включая сенсорную панель, джойстики, кнопку выключения звука и кнопку питания."},{"text":"Сколько монет на первом уровне первой игры «Super Mario Bros.»?","answer":"39","comment":"На втором уровне их 92."},{"text":"Сколько фракций в «Героях меча и магии 3: Клинок Армагеддона»?","answer":"9","comment":"В каждой из них можно нанять по 7 существ, что в сумме даёт 144 героя."},{"text":"Сколько песен в первой игре из серии «Guitar Hero»?","answer":"47","comment":"Она продалась тиражом в 1,5 млн копий."}]},{"id":19,"category":"Мужчины","penalties":5,"questions":[{"text":"Сколько раз в день среднестатистический мужчина смотрится в зеркало?","answer":"23","comment":"Женщины, кстати, всего 16."},{"text":"Длина самой длинной бороды в истории. (см)","answer":"533","comment":"Эта борода принадлежала норвежцу Хансу Лангсету."},{"text":"Средний рост мужчин в Нидерландах. (см)","answer":"182","comment":"Жители Нидерландов считаются самой высокой нацией в мире."},{"text":"Сколько минут в день мужчина, по статистике, любуется женщинами?","answer":"43","comment":"По статистике, 10 разными женщинами."},{"text":"Сколько в среднем весит мозг мужчины? (г)","answer":"1370","comment":"С 40 лет мужчины теряют по 2,85 г мозга в год."},{"text":"С какого возраста мужчины-спартанцы имели право проживать в собственном отдельном доме?","answer":"30","comment":"До этого они общались с другими спартанцами в бараках и могли покинуть их только с разрешения своих военных начальников."}]},{"id":20,"category":"Архитектура","penalties":5,"questions":[{"text":"Сколько этажей в «Бурдж-Халифа» — самом высоком здании в мире?","answer":"163","comment":"На 148-м этаже находится самая высокая расположенная в мире смотровая площадка."},{"text":"Сколько сотен комнат в Версале?","answer":"23","comment":"Кухня была так далеко от столовой, что королю приходилось есть холодную еду."},{"text":"Высота самой высокой в мире архитектурной композиции из цветов. (м)","answer":"23","comment":"Это здание в парке в Дубае (Miracle Garden), и на его постройку ушло 70 дней."},{"text":"Какой высоты был самый высокий когда-либо построенный карточный домик? (см)","answer":"786","comment":"Этот домик построен американцем Брайаном Бергом в 2007 году."},{"text":"Сколько ступенек было до высшей точки собора Нотр-Дам-де-Пари до пожара?","answer":"442","comment":"А самый большой башенный колокол Эммануэль весит 13 тонн."},{"text":"Сколько колонн было в храме Парфенон?","answer":"69","comment":"46 внешних колонн и 23 внутренние."}]},{"id":21,"category":"Слова","penalties":5,"questions":[{"text":"Сколько букв в самом длинном обозначенном в словаре немецком слове?","answer":"36","comment":"И это слово — Kraftfahrzeug-Haftpflichtversicherung (страхование ответственности автовладельцев)."},{"text":"Из скольких букв состоит самое длинное английское название города, загаданное в кроссворде?","answer":"56","comment":"Речь идет о Llanfairpwllgwyngyllgogerychwyrndrobwllllantysiliogogogoch."},{"text":"Средняя скорость печатания на клавиатуре. (слов в минуту)","answer":"40","comment":"Средняя скорость чтения — 238 слов/мин."},{"text":"Сколько в русском языке слов на букву «Й»?","answer":"74","comment":"Но в речи мы употребляем не более пяти: йод, йогурт, йога, йогуртница, йота, Йошкар-Ола."},{"text":"Сколько букв в алфавите языка ротокас, на котором говорят на тихоокеанском о. Бугенвиль?","answer":"12","comment":"В языке ротокас также зафиксировано самое маленькое количество согласных: всего семь."},{"text":"В каком году впервые напечатали букву «Ё» в книге?","answer":"1795","comment":"В книге Ивана Дмитриева «И мои безделки»."}]},{"id":22,"category":"Правительство","penalties":5,"questions":[{"text":"Сколько лет было самому пожилому президенту в истории. (лет)","answer":"98","comment":"Хастингс Банда был у власти в Малави с 1966 по 1994 год."},{"text":"Самый продолжительный срок правления монарха в истории. (лет)","answer":"82","comment":"Собхуза II — верховный вождь, а позже король Свазиленда."},{"text":"Сколько независимых государств возглавляет правящий монарх Великобритании на 2024 год?","answer":"15","comment":"Включая Багамские острова, Сент-Люсию и Ямайку."},{"text":"Сколько лет Муаммар Каддафи находился у власти в Ливии?","answer":"42","comment":"С 1969 по 2011 год."},{"text":"Сколько самозванцев, по максимальным расчетам, выдавало себя за Петра III?","answer":"40","comment":"По этому параметру Емельян Пугачёв стал абсолютным рекордсменом в русской истории."},{"text":"В каком возрасте умерла Клеопатра? (лет)","answer":"39","comment":"Из них она правила Египтом 21 год."}]},{"id":23,"category":"Овощи и фрукты","penalties":5,"questions":[{"text":"Сколько воды в дыне? (%)","answer":"90","comment":"А ещё 8% — это сахар."},{"text":"Сколько семян в тыкве среднего размера?","answer":"500","comment":"В них, кстати, много клетчатки."},{"text":"Сколько виноградин необходимо для производства бутылки (0,75 л) вина рислинг?","answer":"721","comment":"А если вино ледяное — на 350 мл уйдёт 15 кг винограда."},{"text":"Сколько в 1 среднем апельсине витамина C от суточной нормы его потребления? (%)","answer":"82","comment":"В папайе, киви и брюссельской капусте содержится куда больше витамина C, чем в апельсине."},{"text":"Сколько весит плод самого большого джекфрута в мире? (кг)","answer":"8","comment":"Плод дерева — это ягода, она может весить намного больше обычных фруктов."},{"text":"Сколько недель яблоко остается свежим в холодильнике?","answer":"6","comment":"На полке в магазине они могут лежать до 1 года благодаря специальной обработке."}]},{"id":24,"category":"Фантастическое","penalties":5,"questions":[{"text":"Сколько школ чародейства и волшебства существует во вселенной «Гарри Поттера»?","answer":"11","comment":"Но узнать это можно только из интервью Дж. Роулинг. В книгах упоминаются только 3 школы."},{"text":"У скольких джедаев из первых 6 эпизодов «Звёздных войн» фиолетовый световой меч?","answer":"1","comment":"Только у Мейса Винду."},{"text":"Средний рост хоббита из мира Средиземья. (см)","answer":"120","comment":"У Толкина хоббиты описываются как невысокие, крепкие и приземистые существа."},{"text":"Сколько фильмов снято про Годзиллу?","answer":"38","comment":"Из них 33 фильма японского производства."},{"text":"Сколько оригинальных человек-пауков показано в «Человек-паук: Паутина вселенных»?","answer":"150","comment":"А с учётом вариаций и фоновых персонажей — около 630."},{"text":"Максимальная длина песчаного червя из «Дюны»? (м)","answer":"400","comment":"Это примерно в 14 раз больше длины синего кита."}]},{"id":25,"category":"Женщины","penalties":5,"questions":[{"text":"Средний рост женщин в Непале. (см)","answer":"150","comment":"Для сравнения, в Германии — 166 см."},{"text":"Сколько женщин побывало в космосе на 2024 год?","answer":"93","comment":"Согласно исследованиям, в ближайшем будущем женщины будут составлять до 33% от общего числа космонавтов."},{"text":"Рекордное число женщин-лидеров государств, находившихся у власти в мире одновременно.","answer":"17","comment":"Ситуация изменилась благодаря развитию концепции современного демократического общества; в 1960 году официально эту должность никто не занимал."},{"text":"IQ Мэрилин вос Савант, обладательницы самого высокого IQ по версии книги рекордов Гиннесса.","answer":"228","comment":"Рекордсменкой списка Гиннесса стала американская писательница и журналистка."},{"text":"Сколько женщин удостоились Нобелевской премии?","answer":"64","comment":"Более половины номинаций из этого числа — премии мира и литературы."},{"text":"Сколько женщин состоит в списке миллиардеров «Форбс» в 2024 году?","answer":"369","comment":"Первая женщина в этом списке расположилась на 15-м месте. Это Франсуаза Беттанкур-Майерс и её семья."}]},{"id":26,"category":"Пустыня Сахара","penalties":5,"questions":[{"text":"Самая высокая температура воздуха в Сахаре за всю историю наблюдений. (°C)","answer":"58","comment":"Такая температура была зарегистрирована в Ливии в 1922 году."},{"text":"Какой процент общей площади суши на Земле покрывает Сахара? (%)","answer":"11","comment":"В Сахаре проживает почти 2 млн кочевников."},{"text":"На территории скольких государств простирается Сахара?","answer":"13","comment":"Кроме того, Сахара постоянно увеличивается — каждый год на 5-10 км на юг."},{"text":"Сколько раз Германия могла бы поместиться в пустыне Сахара?","answer":"25","comment":"Площадь пустыни Сахара лишь чуть-чуть уступает площади всего Китая."},{"text":"Сколько метров от основания самой высокой песчаной дюны в Сахаре? (м)","answer":"430","comment":"Она находится в Алжире."},{"text":"Сколько часов длится самый короткий световой день в Каире?","answer":"10","comment":"Он выпадает на день зимнего солнцестояния — 21 декабря."}]},{"id":27,"category":"Шоколад","penalties":5,"questions":[{"text":"Сколько калорий в 100-граммовой упаковке шоколада Toblerone?","answer":"523","comment":"Большинство людей потребляют около 2000 калорий в день."},{"text":"Сколько шоколада потребляет среднестатистический швейцарец в год? (кг)","answer":"9","comment":"Это больше чем один батончик «Milky Way» в день."},{"text":"Сколько различных цветов конфет в обычной пачке M&M's?","answer":"6","comment":"Самый часто встречающийся цвет — это синий, на втором месте — оранжевый."},{"text":"Температура плавления шоколада. (°C)","answer":"37","comment":"Ученые считают, что горячий шоколад лучше пить из оранжевой чашки, чтобы чувствовать полноту вкуса и аромата."},{"text":"Смертельная доза тёмного шоколада для йоркширского терьера. (г)","answer":"40","comment":"Один квадратик шоколада не смертелен, однако может привести к серьезному отравлению."},{"text":"Сколько разных игрушек выпускалось для Kinder Surprise, когда он появился?","answer":"100","comment":"Изначально все игрушки раскрашивались вручную."}]},{"id":28,"category":"Мультфильмы","penalties":5,"questions":[{"text":"Сколько всего полнометражных мультфильмов в серии «Три богатыря»?","answer":"13","comment":"Один из них посвящён коню Юлию."},{"text":"Сколько лет мистеру Бёрнсу из «Симпсонов»?","answer":"104","comment":"Но он говорит всем, что ему 81 год."},{"text":"Сколько персонажей изначально планировалось в «Смешариках»?","answer":"20","comment":"В коллективе не нашли применения Беллу, няне-бульдогу, изобретателю Гусению, кокаю и зелёной медведице Мише."},{"text":"Сколько капель валерьянки принесли в кофе Громозеке из «Тайны третьей планеты»?","answer":"402","comment":"А он просил 400."},{"text":"В скольких мультфильмах появлялись бурундуки Чип и Дейл до получения своего сериала?","answer":"24","comment":"Занимались они в основном тем, что делали пакости Дональду Даку."},{"text":"Сколько кукол использовалось в мультфильме Тима Бёртона «Труп невесты»?","answer":"300","comment":"А главных героев всего 30."}]},{"id":29,"category":"Африка","penalties":5,"questions":[{"text":"Сколько стран в Африке?","answer":"62","comment":"Это больше, чем на любом другом континенте."},{"text":"Средний рост мужчины-пигмея. (см)","answer":"150","comment":"Пигмеи живут в общинах в таких странах, как Уганда, Руанда и Конго."},{"text":"Максимальная скорость страуса. (км/ч)","answer":"70","comment":"Они относятся к числу самых быстрых птиц."},{"text":"Сколько видов кошачьих живет в Африке?","answer":"10","comment":"Среди них нет ягуаров и тигров."},{"text":"Сколько лет Нельсон Мандела сидел в тюрьме?","answer":"27","comment":"В 1993 году он удостоился Нобелевской премии мира."},{"text":"Сколько независимых стран было в Африке в 1950 году?","answer":"5","comment":"Эти страны — Египет, Эфиопия, Либерия, Южно-Африканский Союз и эмират Киренаика."}]},{"id":30,"category":"История","penalties":5,"questions":[{"text":"Высота Колосса Родосского. (м)","answer":"36","comment":"Он обрушился при землетрясении в 226 году до н. э."},{"text":"Сколько было Крестовых походов на Восток (включая Крестовые походы детей и пастушков)?","answer":"11","comment":"Пастушки ходили в поход дважды."},{"text":"Самая высокая статуя на острове Пасхи. (м)","answer":"21","comment":"«Эль-Гиганте» находится в лежачем положении в каменоломне Рано Рараку."},{"text":"Сколько ножевых ударов нанесли Юлию Цезарю?","answer":"23","comment":"На него совершила покушение группа из 60 заговорщиков."},{"text":"Соотношение длины Великой Китайской стены к длине экватора Земли? (%)","answer":"52","comment":"Стена состоит из множества отдельных секций, которые возводились разными правящими династиями."},{"text":"Сколько человек участвовало в кругосветном плавании Магеллана на начало экспедиции?","answer":"270","comment":"Когда экспедиция вернулась в Испанию, их осталось только 18."}]},{"id":31,"category":"Океан","penalties":5,"questions":[{"text":"Высота самой высокой волны, на которой когда-либо катались серфингисты. (м)","answer":"26","comment":"Они были зарегистрированы в 2020 году в Назаре (Португалия)."},{"text":"Насколько глубоко могут нырять императорские пингвины? (м)","answer":"565","comment":"Они ныряют куда глубже, чем белые акулы и дельфины."},{"text":"Какая доля земной поверхности покрыта водой? (%)","answer":"71","comment":"Почти половина — Тихий океан."},{"text":"На какой глубине находятся обломки парохода «Титаник»? (м)","answer":"3840","comment":"Их хотели поднять со дна, наполнив остов корабля шариками для пинг-понга."},{"text":"Сколько зубов у белой акулы?","answer":"300","comment":"При этом только 50 из них являются действующими, остальные — про запас."},{"text":"Какой процент водного запаса Земли содержится в океанах? (%)","answer":"96","comment":"Большая часть остальной воды — в ледниках."}]},{"id":32,"category":"Имена","penalties":5,"questions":[{"text":"Сколько в мире людей с именем Мухаммед? (млн)","answer":"15","comment":"Это самое часто встречающееся имя в мире."},{"text":"Сколько букв в самом длинном имени, состоящем из одного слова?","answer":"1019","comment":"Это имя американской девушки Джейми, родившейся в 1984 году."},{"text":"Сколько букв в имени должно было быть у второй дочери в древнеримской семье, при пяти дочерях?","answer":"7","comment":"Её звали бы Секунда (секунда — «вторая»)."},{"text":"Сколько в Англии было королей с именем Эдуард?","answer":"11","comment":"Эдуард I на самом деле был четвертым королем Эдуардом."},{"text":"На сколько имён имел право испанский дворянин в XVII веке?","answer":"12","comment":"В идеале — только на 6."},{"text":"Сколько имен каждый год входит в список утверждённых имен для грядущих ураганов?","answer":"21","comment":"По количеству букв в латинском алфавите. С 1953 года туда стали входить и мужские имена."}]},{"id":33,"category":"Шары","penalties":5,"questions":[{"text":"Сколько футбольных мячей было использовано в финале Кубка мира 2014?","answer":"20","comment":"В среднем за матч используется около 7 мячей."},{"text":"Сколько шаров для гольфа учёные обнаружили в озере Лох-Несс в 2009 году? (тыс.)","answer":"100","comment":"Хотя искали они Лох-Несское чудовище."},{"text":"Сколько весит снаряд в олимпийской дисциплине «толкание ядра» у мужчин? (кг)","answer":"7","comment":"У женщин вес снаряда составляет 4 кг."},{"text":"Рекордное число мячиков для пинг-понга, запущенных в цель руками за 1 минуту.","answer":"50","comment":"Этот рекорд установил Рой Леднер ещё в 2013 году."},{"text":"Рекордный диаметр пузыря из жвачки. (см)","answer":"50","comment":"Его надула девушка в Алабаме в 2004 году."},{"text":"Сколько стандартных воздушных шариков с гелием нужно, чтобы поднять 1 кг веса?","answer":"72","comment":"То есть взрослому человеку весом 60 кг нужно будет 4286 шариков."}]},{"id":34,"category":"Брак","penalties":5,"questions":[{"text":"Сколько человек присутствовало на самой большой свадьбе, проходившей под водой?","answer":"303","comment":"Свадьба проходила в карьере Инланд-Сити (Польша) и длилась 18 минут."},{"text":"Сколько длился самый продолжительный брак? (лет)","answer":"88","comment":"Карам и Катари Чанд состояли в браке с 1925 по 2015 год."},{"text":"Самая большая глубина под землёй, на которой когда-либо проходила свадьба. (м)","answer":"137","comment":"В 1999 году Адриан Уолтерс и Сьюзан Бетвелл поженились в соляной пещере."},{"text":"Рекорд по количеству заключённых моногамных браков у одного человека.","answer":"53","comment":"Бывший баптистский министр просто искал идеальную жену."},{"text":"Самое быстрое вступление в брак с неигровым персонажем в ролевой игре Elder Scrolls V: Skyrim. (мин.)","answer":"3","comment":"Игрок под ником 5tatist1c решил заключить брак с Мари Дивьен."},{"text":"Рекорд по числу свадеб, которые когда-либо сыграла одна пара.","answer":"56","comment":"Они постоянно обновляли свои клятвы в разных уголках мира."}]},{"id":35,"category":"Мода","penalties":5,"questions":[{"text":"Максимальная длина классического галстука. (см)","answer":"147","comment":"Галстуки появились как часть обмундирования хорватских военных в XVII веке."},{"text":"Минимальный рост для модели Victoria's Secret. (см)","answer":"172","comment":"Самой высокой моделью на 2024 год является Карли Клосс. Её рост 188 см."},{"text":"Максимальное число надкрылий жука златка, ушедших на украшение платья в XIX веке.","answer":"6753","comment":"Платье принадлежало известной актрисе Елене Терри."},{"text":"Сколько раз в среднем один человек надевает один предмет одежды?","answer":"120","comment":"В США этот показатель в 4 раза меньше среднего по миру."},{"text":"Сколько предметов одежды в гардеробе у среднестатистической женщины?","answer":"103","comment":"Исследователи утверждают, что в идеале их должно быть не более 74."},{"text":"Сколько Недель моды проходит в мире за год?","answer":"270","comment":"Пять самых известных — в Милане, Нью-Йорке, Лондоне, Париже и Токио."}]},{"id":36,"category":"Пирамиды","penalties":5,"questions":[{"text":"Высота Великой пирамиды Гизы. (м)","answer":"138","comment":"На момент постройки её высота равнялась 146 м."},{"text":"Сколько ступеней у пирамиды Кукулькана в Чичен-Ице? (со всех четырёх сторон)","answer":"365","comment":"С каждой стороны есть по 91 ступеньке, а платформа на вершине является 365-й ступенькой."},{"text":"Сколько в мире стран, где есть древние пирамиды?","answer":"23","comment":"Включая Кубу, Ирак, Италию и Грецию."},{"text":"Высота стеклянной пирамиды в Лувре. (м)","answer":"21","comment":"Она составлена из 673 стеклянных сегментов."},{"text":"Сколько столетий назад построили Великую пирамиду Гизы?","answer":"46","comment":"А возраст сфинкса примерно на 50 лет меньше."},{"text":"Сколько пирамид обнаружено в Египте?","answer":"118","comment":"В Судане их более 200."}]},{"id":37,"category":"Бразилия","penalties":5,"questions":[{"text":"За сколько дней можно пройти пешком по всей длине реки Амазонки?","answer":"860","comment":"Этот факт установлен в 2010 году."},{"text":"Сколько голов забил Пеле (включая товарищеские матчи)?","answer":"1279","comment":"По 0,93 гола за каждый сыгранный им матч."},{"text":"Размах рук статуи Христа-Искупителя в Рио-де-Жанейро. (м)","answer":"28","comment":"Высота статуи — 38 м с учётом пьедестала."},{"text":"Во флаге Бразилии используется 4 цвета. Какой процент флага окрашен в зелёный? (%)","answer":"68","comment":"Остальные цвета — это жёлтый, синий и белый."},{"text":"Сколько лет Бразилия была монархией? (лет)","answer":"67","comment":"Первым императором Бразилии был португалец Педру I."},{"text":"Какая доля территории Бразилии покрыта дождевыми лесами? (%)","answer":"58","comment":"Бразилия — это страна с самым высоким показателем биологического разнообразия в мире."}]},{"id":38,"category":"Страны","penalties":5,"questions":[{"text":"Сколько стран хотя бы 1 раз на протяжении своей истории были социалистическими?","answer":"55","comment":"К ним относятся Китай, Куба, Лаос, Северная Корея, Вьетнам и бывший СССР."},{"text":"Сколько стран посетила королева Елизавета II?","answer":"109","comment":"Она посетила Канаду 26 раз."},{"text":"Сколько стран исчезнет, если уровень моря поднимется на 100 м?","answer":"3","comment":"Включая Багамы, Бахрейн и Мальдивы."},{"text":"У скольких стран нет выхода к морю?","answer":"44","comment":"Лихтенштейн и Узбекистан отделены от моря территориями двух стран или более."},{"text":"Сколько в мире стран с двумя или более государственными языками?","answer":"78","comment":"В Зимбабве, например, 16 языков."},{"text":"Наибольшее количество стран, когда-либо представленное на чемпионате мира по карате.","answer":"84","comment":"Столько стран-участниц было в Мюнхене в 2002 году."}]},{"id":39,"category":"США","penalties":5,"questions":[{"text":"Сколько раз менялся флаг США за всю историю страны?","answer":"26","comment":"На первом флаге было 13 полос и 13 звёзд."},{"text":"Высота самого высокого здания в Нью-Йорке. (м)","answer":"541","comment":"Это ВТЦ 1. Высота Эмпайр-Стейт-Билдинг — 381 м."},{"text":"Сколько штатов пересекает Шоссе 66 — «Главная улица Америки»?","answer":"8","comment":"Эта трасса в некоторых штатах проходит лишь несколько километров — например, в Канзасе (21 км)."},{"text":"Сколько кандидатов подали заявки на пост президента США в 2020 году?","answer":"1212","comment":"В США это можно сделать, даже не состоя в партии."},{"text":"Высота статуи Свободы, включая пьедестал. (м)","answer":"93","comment":"Высота пьедестала составляет более половины от общей высоты монумента."},{"text":"У какого процента американцев есть дома огнестрельное оружие? (%)","answer":"42","comment":"Это самый высокий показатель среди развитых стран."}]},{"id":40,"category":"Самолёты","penalties":5,"questions":[{"text":"Длительность самого долгого непрерывного коммерческого перелёта. (ч)","answer":"19","comment":"Это беспосадочный рейс из Сингапура в Нью-Йорк."},{"text":"На какую максимальную высоту могут подниматься пассажирские самолёты? (км)","answer":"13","comment":"Выше этого предела воздух становится слишком разреженным, чтобы обеспечить оптимальный расход топлива."},{"text":"Длина самолёта «Боинг 747-8». (м)","answer":"76","comment":"Размах его крыльев равен 68 м."},{"text":"Сколько посадочных мест в самом вместительном коммерческом самолёте?","answer":"853","comment":"Обладатель рекорда — двухпалубный «Аэробус A380»."},{"text":"Сколько пассажиров было на первом в мире коммерческом международном рейсе?","answer":"1","comment":"Это был рейс Лондон — Париж, помимо пассажира самолёт вёз почту и фрукты."},{"text":"Сколько секунд длился первый полёт братьев Райт? (сек.)","answer":"12","comment":"Планёр пролетел 37 метров. Позже в этот же день они совершили более длинные полёты."}]},{"id":41,"category":"Дисней","penalties":5,"questions":[{"text":"Длина волос Рапунцель. (м)","answer":"21","comment":"Они также обладают волшебной силой омоложения."},{"text":"Сколько лет Джинни из мультфильма про Аладдина был заперт в лампе?","answer":"10000","comment":"От этого у него сильно затекла шея."},{"text":"Сколько премий «Оскар» получил Уолт Дисней?","answer":"26","comment":"Это абсолютный рекорд по количеству полученных золотых статуэток за всю историю кинопремии."},{"text":"Сколько пятнышек у Понго из «101 далматинца»?","answer":"72","comment":"В мультфильме «101 далматинец» на экране в общей сложности мелькает более 6 миллионов пятен."},{"text":"Сколько лет принц в мультфильме «Красавица и Чудовище» был заколдован?","answer":"10","comment":"Принцу было всего 11 лет, когда колдунья прокляла его за жестокосердие."},{"text":"В каком году появился персонаж Скрудж Макдак?","answer":"1947","comment":"А по сюжету он родился 24 декабря 1867 года."}]},{"id":42,"category":"Птицы","penalties":5,"questions":[{"text":"Сколько раз в секунду взмахивает крыльями самец колибри во время ухаживаний?","answer":"200","comment":"А чем птица меньше, тем быстрее движутся её крылья."},{"text":"С какой средней скоростью летит дикая утка? (км/ч)","answer":"110","comment":"Они могут лететь на высоте до 6000 м."},{"text":"Сколько всего в мире домашних кур? (млрд)","answer":"25","comment":"Это больше чем 3 курицы на каждого человека."},{"text":"Каков максимальный размах крыльев альбатроса? (см)","answer":"370","comment":"Это самый высокий показатель среди всех современных птиц."},{"text":"На сколько градусов сова может поворачивать голову?","answer":"270","comment":"У них неподвижные глазницы, поэтому им приходится поворачивать голову, чтобы смотреть вбок."},{"text":"Сколько нужно куриных яиц, чтобы перевесить одно страусиное?","answer":"25","comment":"Яйца страусов — самые большие в мире."}]},{"id":43,"category":"Собаки","penalties":5,"questions":[{"text":"Наибольшее количество пятен у далматинца.","answer":"250","comment":"Не существует двух одинаково пятнистых далматинцев."},{"text":"С какой максимальной скоростью может бежать пудель? (км/ч)","answer":"48","comment":"Это быстрее, чем максимальная скорость бега Усэйна Болта."},{"text":"Сколько весила самая тяжёлая собака в истории? (кг)","answer":"155","comment":"Рекорд принадлежит английскому мастифу по кличке Зорба."},{"text":"Сколько слов может понимать среднестатистическая умная собака?","answer":"89","comment":"Хотя некоторые сверходаренные породы могут распознавать более 200 слов."},{"text":"Сколько зубов у взрослой собаки?","answer":"42","comment":"Но только 4 из них являются клыками."},{"text":"Максимальное расстояние, на котором ищейка бладхаунд может учуять человека. (км)","answer":"20","comment":"У них в 60 раз больше обонятельных рецепторов, чем у людей."}]},{"id":44,"category":"Искусство","penalties":5,"questions":[{"text":"В каком возрасте Леонардо да Винчи начал писать картину «Мона Лиза»?","answer":"51","comment":"Он завершил её незадолго до своей кончины в возрасте 67 лет."},{"text":"Высота статуи Венеры Милосской. (см)","answer":"204","comment":"Получается, что Венера выше, чем Майкл Джордан."},{"text":"За сколько миллионов долларов продали картину Эдварда Мунка «Крик» в 2012 году?","answer":"119","comment":"Один из оригинальных пастельных вариантов картины ушёл с молотка на аукционе Sotheby's."},{"text":"Сколько иллюстраций к поэме «Демон» М. Лермонтова написал М. Врубель?","answer":"11","comment":"Художник был уверен, что его Демона не понимают: «Демон» по-гречески значит просто «душа»."},{"text":"На сколько частей разделена центральная фреска на потолке Сикстинской капеллы?","answer":"9","comment":"На них Микеланджело изобразил сцены из Книги Бытия."},{"text":"Сколько картин входит в серию «Начало Руси. Славяне» Н. Рериха?","answer":"12","comment":"Всего живописец написал более 7000 картин, и эта серия является одной из наиболее знаковых."}]},{"id":45,"category":"Россия","penalties":5,"questions":[{"text":"Через сколько крупных железнодорожных станций проходит Транссибирская магистраль?","answer":"87","comment":"Это главные опорные пункты длиннейшей в мире железной дороги."},{"text":"Сколько тысяч кубических километров пресной воды в озере Байкал?","answer":"23","comment":"Потребуется целый год, чтобы все крупнейшие реки мира совместно заполнили бассейн такого объёма."},{"text":"Сколько государственных музеев в Санкт-Петербурге?","answer":"321","comment":"А ещё тут сотни библиотек, театров, картинных галерей и памятников архитектуры."},{"text":"Какой процент от всей земной суши составляет Сибирь? (%)","answer":"9","comment":"При этом плотность населения там крайне низкая: 2,7 человека на 1 км²."},{"text":"Сколько храмов в древнем городе Суздаль?","answer":"53","comment":"При этом общая площадь города составляет всего 15 км²."},{"text":"Сколько лет ежедневных походов в Эрмитаж нужно, чтобы осмотреть все экспонаты?","answer":"18","comment":"По восемь часов в день, если тратить на осмотр каждого экспоната не более 1 минуты."}]},{"id":46,"category":"Италия","penalties":5,"questions":[{"text":"Средняя продолжительность жизни в Италии (лет).","answer":"84","comment":"Население этой средиземноморской страны — одно из самых долгоживущих в мире."},{"text":"Какой процент итальянцев исповедуют католицизм? (%)","answer":"79","comment":"Атеисты и неверующие составляют около 12%."},{"text":"Высота наклонной Пизанской башни (м).","answer":"56","comment":"Она наклонена в сторону юга почти на 4 градуса."},{"text":"Сколько мостов в Венеции?","answer":"435","comment":"Островная Венеция соединена мостами через многочисленные каналы."},{"text":"Сколько тысяч зрителей вмещал римский Колизей во времена античности?","answer":"80","comment":"Это было величайшее зрелищное сооружение древнего мира."},{"text":"Действия скольких пьес У. Шекспира разворачиваются на территории Италии?","answer":"13","comment":"Среди них — знаменитые «Ромео и Джульетта», «Венецианский купец» и «Отелло»."}]},{"id":47,"category":"Классика","penalties":5,"questions":[{"text":"Сколько сохранилось подлинных инструментов мастера Антонио Страдивари?","answer":"732","comment":"За свою долгую жизнь великий скрипичный мастер изготовил около 2500 инструментов."},{"text":"Сколько струн у классической арфы?","answer":"47","comment":"У неё также имеется 7 педалей для изменения высоты звука."},{"text":"Число труб в органе собора Нотр-Дам-де-Пари?","answer":"8000","comment":"Однако это далеко до рекорда у органа в Атлантик-Сити (США) — 33 000 труб."},{"text":"В каком возрасте Людвиг ван Бетховен начал терять слух?","answer":"26","comment":"К моменту написания знаменитой Симфонии №9 композитор был абсолютно глухим."},{"text":"Сколько лет было В. А. Моцарту, когда он написал свою первую оперу?","answer":"10","comment":"Маленький Вольфганг написал оперу «Аполлон и Гиацинт». Всего он создал 21 оперу."},{"text":"Сколько струн натянуто в механизме стандартного рояля на 88 клавиш?","answer":"230","comment":"В зависимости от высоты регистра на один молоточек приходится от одной до трёх струн."}]},{"id":48,"category":"Книги и библиотеки","penalties":5,"questions":[{"text":"Сколько песен (канцон) в «Божественной комедии» Данте Алигьери?","answer":"100","comment":"Произведение разделено на три части: Ад, Чистилище и Рай по 33 песни в каждой плюс вводная."},{"text":"Сколько позиций хранится в Библиотеке Конгресса США, самой обширной в мире? (млн)","answer":"168","comment":"Общая длина её книжных полок составляет фантастические 1350 км."},{"text":"Сколько лет ушло на то, чтобы распродать тираж самой непродаваемой книги в мире?","answer":"191","comment":"Это перевод Нового Завета на латинский язык. Весь небольшой тираж расходился почти два века."},{"text":"Сколько томов в самом большом печатном словаре в мире?","answer":"33","comment":"Немецкий словарь, начатый братьями Гримм. В нём насчитывается 34 579 страниц."},{"text":"Сколько страниц в самой маленькой напечатанной книге в мире?","answer":"22","comment":"Японская микрокнига «Цветы времён года» имеет микроскопический размер 0,75 мм."},{"text":"Сколько тысяч писем магов и иллюзионистов хранится в исследовательском центре Conjuring Arts?","answer":"20","comment":"Ещё там хранится 12 000 книг по магии, фокусам и смежным искусствам."}]},{"id":49,"category":"Гуси","penalties":5,"questions":[{"text":"Сколько сказок входит в оригинальный сборник «Сказки матушки Гусыни» Шарля Перро?","answer":"8","comment":"Среди них — «Золушка», «Спящая красавица», «Красная Шапочка» и другие."},{"text":"Рекордная высота полёта горного гуся при перелёте через Гималаи. (км)","answer":"10","comment":"Обычно они летят на высоте до 5-6 км, но могут забираться в стратосферу."},{"text":"Рекордный вес гусиного яйца. (г)","answer":"680","comment":"Средний вес обычного крупного гусиного яйца составляет 200–240 г."},{"text":"До какого года католическая церковь в некоторых регионах приравнивала гусей к рыбам в пост?","answer":"1215","comment":"Они считались водными обитателями вместе с капибарами и бобрами."},{"text":"Максимальное число дней в году, когда происходит гусиная линька.","answer":"42","comment":"В этот период гуси полностью сбрасывают маховые перья и временно теряют способность летать."},{"text":"Сколько людей/персонажей можно встретить в деревне в игре «Untitled Goose Game»?","answer":"9","comment":"Все они становятся жертвами забавных шалостей вредного гуся."}]},{"id":50,"category":"Динозавры","penalties":5,"questions":[{"text":"Сколько зубов было в пасти взрослого тираннозавра рекса?","answer":"60","comment":"Каждый зуб был размером с крупный банан — около 20-30 см с корнем."},{"text":"Сколько позвонков было в шее брахиозавра?","answer":"15","comment":"Несмотря на огромную длину шеи, шейных позвонков у него ненамного больше, чем у млекопитающих (у людей — 7)."},{"text":"Максимальная зафиксированная длина рогов у трицератопса. (см)","answer":"115","comment":"Это абсолютный рекорд среди всех рогатых ящеров."},{"text":"Сколько видов динозавров показано в первой трилогии фильмов «Парк юрского периода»?","answer":"16","comment":"При этом в самом первом фильме Стивена Спилберга фигурировало всего 7 видов."},{"text":"В каком году впервые был официально введён термин «динозавр»?","answer":"1842","comment":"Его ввёл выдающийся английский анатом и палеонтолог Ричард Оуэн."},{"text":"Размах крыльев кетцалькоатля, крупнейшего летающего птерозавра. (м)","answer":"11","comment":"Это величайшее из когда-либо летавших существ на нашей планете, сопоставимое с истребителем."}]},{"id":51,"category":"Космос","penalties":5,"questions":[{"text":"Сколько длится один оборот Плутона вокруг Солнца? (в земных годах)","answer":"248","comment":"Для сравнения: Меркурий облетает Солнце всего за 88 земных суток."},{"text":"Сколько раз планета Земля может поместиться внутри гигантского Юпитера?","answer":"1321","comment":"Его масса более чем в два раза превышает массу всех остальных планет нашей системы, вместе взятых."},{"text":"Сколько часов потребовалось космическому кораблю «Аполлон-11», чтобы долететь до Луны?","answer":"72","comment":"Посадочный модуль пробыл на Луне около 22 часов перед возвращением на орбиту."},{"text":"Средняя дневная температура на поверхности Меркурия. (°C)","answer":"350","comment":"При этом на Венере из-за парникового эффекта ещё жарче — 464 °C."},{"text":"За сколько минут солнечный свет долетает до Плутона?","answer":"330","comment":"Чтобы достичь Земли, свету требуется всего около 8 минут."},{"text":"Сколько астронавтов суммарно ступало на поверхность Луны?","answer":"12","comment":"Все они были участниками американской программы «Аполлон». Последняя высадка состоялась в 1972 году."}]},{"id":52,"category":"Автомобили","penalties":5,"questions":[{"text":"Какова длина самого длинного лимузина в мире? (м)","answer":"30","comment":"У него 26 колёс, встроенный мини-бассейн и даже вертолётная площадка."},{"text":"Какую максимальную скорость развил болид «Формулы-1» на официальном Гран-при? (км/ч)","answer":"378","comment":"Рекорд установил финский пилот Валттери Боттас в Баку."},{"text":"Сколько различных реальных моделей авто вдохновили персонажей во вселенной «Тачек»?","answer":"101","comment":"Дизайнеры студии Pixar детально изучили классический автопром."},{"text":"Сколько в мире официально зарегистрированных автомобилей такси? (млн)","answer":"18","comment":"Это составляет около 1% от общего количества легковых машин."},{"text":"Сколько всего было выпущено редчайших суперкаров Ferrari 250 GTO?","answer":"36","comment":"Сейчас это один из самых дорогих коллекционных автомобилей в мире."},{"text":"Какова доля белых машин от общего мирового автопарка? (%)","answer":"39","comment":"Белый — самый популярный цвет автомобиля в мире. Чёрный занимает второе место (21%)."}]},{"id":53,"category":"Интернет","penalties":5,"questions":[{"text":"Сколько тысяч зрителей одновременно смотрели концерт группы BTS в онлайне в 2020 году?","answer":"756","comment":"Это был один из первых масштабных платных онлайн-концертов в эпоху пандемии."},{"text":"Какой процент пользователей кликает на первую ссылку в поисковой выдаче Google? (%)","answer":"28","comment":"На вторую страницу выдачи переходит менее 1% ищущих."},{"text":"Сколько миллионов пользователей подключилось к интернету за первые 5 лет его публичного существования?","answer":"50","comment":"Для сравнения: радио потребовалось 38 лет, чтобы набрать такую аудиторию, а ТВ — 13 лет."},{"text":"В каком году компания Blizzard запустила Battle.net для игры в Diablo?","answer":"1996","comment":"Это был важный шаг в развитии интегрированных сетевых игровых платформ."},{"text":"Сколько в мире существует физических смарт-ключей для перезагрузки корневой системы DNS интернета?","answer":"7","comment":"Их держатели — доверенные специалисты по кибербезопасности из разных стран."},{"text":"Сколько миллионов просмотров набрала статья о ChatGPT в англоязычной Википедии за первый год? (млн)","answer":"49","comment":"Это сделало статью одной из самых популярных страниц Википедии за 2023 год."}]},{"id":54,"category":"Дикие животные","penalties":5,"questions":[{"text":"Сколько полос на одной стороне тела саванной зебры (без учёта ног и головы)?","answer":"26","comment":"Общее число полос уникально для каждой особи, как отпечатки пальцев."},{"text":"Какой максимальной длины могут достигать бивни (клыки) у крупного самца моржа? (см)","answer":"100","comment":"Бивни помогают им пробивать отдушины во льду и карабкаться на льдины."},{"text":"Насколько далеко в длину может прыгнуть большой рыжий кенгуру? (м)","answer":"13","comment":"Они развивают скорость до 60 км/ч с помощью таких мощных прыжков."},{"text":"Насколько длинный язык у гигантского трехпалого муравьеда? (см)","answer":"60","comment":"Язык покрыт липкой слюной для эффективной ловли муравьев."},{"text":"Сколько часов в сутки спит дикий ленивец в джунглях?","answer":"10","comment":"Раньше считалось, что они спят по 20 часов, но в дикой природе они бодрствуют дольше."},{"text":"Рекордная подтверждённая длина змеи (сетчатый питон). (м)","answer":"10","comment":"Питон-рекордсмен был обнаружен в Юго-Восточной Азии."}]},{"id":55,"category":"Кошки","penalties":5,"questions":[{"text":"Рекорд долголетия домашней кошки (кошка Крим Пафф). (лет)","answer":"38","comment":"Она родилась в 1967 году и прожила до 2005 года в Техасе."},{"text":"С какого максимального этажа упала кошка и выжила без серьезных травм? (в этажах)","answer":"32","comment":"Кошка приземлилась на бетон, благодаря терминальной скорости и расслаблению мышц в полете."},{"text":"Сколько вибриссов (усов) расположено на мордочке стандартной кошки?","answer":"24","comment":"Они расположены симметрично по 12 штук с каждой стороны и служат органами осязания."},{"text":"Какой процент всех кошек в мире по оценкам экспертов являются уличными/дикими? (%)","answer":"80","comment":"Большинство кошачьих на Земле не имеют постоянного теплого дома."},{"text":"Мировой рекорд домашней кошки по прыжкам в длину. (см)","answer":"260","comment":"Это почти в 10 раз превышает длину её собственного тела."},{"text":"Сколько чашек молока выпил Кот в сапогах, когда сидел в таверне и боялся Волка (Смерти)?","answer":"8","comment":"Каждая чашка символизировала одну из его потраченных легкомысленных жизней."}]},{"id":56,"category":"Экстрим","penalties":5,"questions":[{"text":"Высота самой большой рампы для скейтбординга (мегарампа). (м)","answer":"23","comment":"Её построил знаменитый экстремал Боб Бёрнквист на своем заднем дворе."},{"text":"Минимальный возраст девушки-серфера, завоевавшей золото на Играх экстремального спорта.","answer":"15","comment":"Юные спортсмены часто бьют рекорды за счет феноменальной гибкости и бесстрашия."},{"text":"С какой максимальной высоты совершил прыжок из стратосферы Алан Юстас? (км)","answer":"41","comment":"Бывший топ-менеджер Google поднялся на гелиевом шаре и совершил затяжной прыжок, превзойдя Феликса Баумгартнера."},{"text":"Рекордное время задержки дыхания статическим апноэ под водой. (мин.)","answer":"24","comment":"Рекорд установлен хорватом Будимиром Шобатом после вдыхания чистого кислорода."},{"text":"Рекордная скорость, развитая человеком на коньках на льду. (км/ч)","answer":"103","comment":"Этот рекорд установил нидерландский конькобежец Кьелд Нёйс."},{"text":"Мировой рекорд дальности беспосадочного полета на дельтаплане. (км)","answer":"764","comment":"Этот невероятный полет занял около 11 часов."}]},{"id":57,"category":"Рок и рок-н-ролл","penalties":5,"questions":[{"text":"В скольких художественных музыкальных фильмах снялся Элвис Пресли?","answer":"43","comment":"В период своей популярности «Король» снимался в среднем в 2-3 кинолентах в год."},{"text":"Сколько известных людей изображено на обложке альбома The Beatles «Sgt. Pepper's»?","answer":"71","comment":"Для коллажа использовались картонные фигуры Мэрилин Монро, Карла Маркса, Оскара Уайльда и др."},{"text":"Сколько тысяч зрителей собрал последний концерт группы «Кино» в Лужниках в 1990 году?","answer":"70","comment":"Это был грандиозный аншлаг. В Лужниках горел Олимпийский огонь."},{"text":"Сколько минут длится рок-композиция «Thick as a Brick» группы Jethro Tull? (мин.)","answer":"43","comment":"Она занимала целиком обе стороны виниловой пластинки и считается вехой прогрессивного рока."},{"text":"В скольких странах за свою долгую историю выступили с концертами легендарные The Rolling Stones?","answer":"46","comment":"Они гастролируют уже более 60 лет."},{"text":"Сколько всего музыкантов сменилось в составе группы Iron Maiden с момента основания?","answer":"23","comment":"В текущем стабильном составе играют 6 участников."}]},{"id":58,"category":"Флаги","penalties":5,"questions":[{"text":"Насколько высок самый высокий отдельно стоящий флагшток в мире? (м)","answer":"201","comment":"Он установлен в Каире (Египет) и занесен в Книгу рекордов."},{"text":"На скольких флагах суверенных стран присутствует красный цвет?","answer":"149","comment":"Это самый популярный цвет в вексиллологии."},{"text":"На скольких национальных флагах стран мира изображено солнце?","answer":"16","comment":"Например, на флагах Японии, Аргентины, Уругвая, Казахстана."},{"text":"Максимальное число цветов, использованное на одном государственном флаге?","answer":"12","comment":"Это флаг Белиза, содержащий сложный герб с изображением людей и растений."},{"text":"Второе место по числу звезд на флаге (какая страна имеет 27 звезд)?","answer":"27","comment":"Это флаг Бразилии. Первое место у США (50 звезд)."},{"text":"Сколько в мире существует двухцветных (биколор) государственных флагов?","answer":"30","comment":"Наиболее частые биколоры — горизонтальные и вертикальные полосы (Украина, Польша, Монако и др.)."}]},{"id":59,"category":"Человек","penalties":5,"questions":[{"text":"Средняя длина тонкой кишки взрослого человека при жизни. (м)","answer":"6","comment":"После смерти из-за расслабления мускулатуры она может растягиваться до 8 метров."},{"text":"Сколько мелких косточек в руке человека (от запястья до кончиков пальцев)?","answer":"27","comment":"Запястье состоит из 8 костей, пясть — из 5, фаланги пальцев — из 14."},{"text":"Сколько в среднем защитных волосков растет в каждой ноздре?","answer":"121","comment":"Они фильтруют вдыхаемый воздух, задерживая пыль и бактерии."},{"text":"Сколько раз в день среднестатистический человек выпускает газы?","answer":"14","comment":"Физиологический процесс протекает с одинаковой частотой у мужчин и женщин."},{"text":"Вес самого тяжелого мужчины в медицинской истории (Джон Брауэр Миннок). (кг)","answer":"635","comment":"Большую часть его веса составляла задерживаемая организмом жидкость."},{"text":"Рост самого высокого человека в документированной истории (Роберт Уодлоу). (см)","answer":"272","comment":"Из-за гипертрофии гипофиза он продолжал расти до самой смерти в возрасте 22 лет."}]},{"id":60,"category":"Смерть","penalties":5,"questions":[{"text":"Общее число смертей персонажей в дилогии фильмов «Убить Билла»?","answer":"103","comment":"Из них львиная доля приходится на бой в клубе «Дом голубых листьев»."},{"text":"Рекордное время, в течение которого отрубленная голова сохраняла признаки сознания. (сек.)","answer":"30","comment":"Это зафиксировано французскими врачами во время казней на гильотине."},{"text":"Сколько трагических смертей описано во всех пьесах Шекспира?","answer":"74","comment":"Сюда входят убийства, самоубийства, казни и несчастные случаи."},{"text":"Сколько человек в среднем погибает от нападений акул по всему миру за год?","answer":"10","comment":"На самом деле коровы и падение кокосов уносят гораздо больше жизней."},{"text":"Сколько человек погибает в мире ежегодно от падения кокосов на голову?","answer":"150","comment":"Это делает отдых под кокосовыми пальмами опаснее купания в море."},{"text":"Какой процент пассажиров и членов экипажа спасся при крушении «Титаника»? (%)","answer":"32","comment":"Большинство жертв погибли от переохлаждения в ледяной воде океана."}]}];
+
+// --- СОСТОЯНИЕ ИГРЫ ---
+let state = {
+  screen: 'welcome',
+  gameMode: 'normal',
+  players: [
+    { id: '1', name: 'Гусь №1', penalties: 0, score: 0, color: '#EC4899' },
+    { id: '2', name: 'Гусь №2', penalties: 0, score: 0, color: '#22D3EE' },
+    { id: '3', name: 'Гусь №3', penalties: 0, score: 0, color: '#10B981' }
+  ],
+  selectedCard: null,
+  playedCardIds: [],
+  categoriesDraft: [],
+  currentQuestionIndex: -1,
+  questionsPlayed: [false, false, false, false, false, false],
+  bids: [],
+  activeBidderIndex: 0,
+  bidDirection: 'up',
+  challengeOutcome: null,
+  gameStatus: 'category_select',
+  readQuestionKeys: []
+};
+
+// Таймер
+let timerRemaining = 30;
+let timerInterval = null;
+let timerRunning = false;
+
+// --- ЗАЩИТА ОТ ПЕРЕЗАГРУЗКИ (RELOAD PROTECTION) ---
+function saveState() {
+  try {
+    const session = {
+      screen: state.screen,
+      gameMode: state.gameMode,
+      players: state.players,
+      selectedCard: state.selectedCard,
+      playedCardIds: state.playedCardIds,
+      categoriesDraft: state.categoriesDraft,
+      currentQuestionIndex: state.currentQuestionIndex,
+      questionsPlayed: state.questionsPlayed,
+      bids: state.bids,
+      activeBidderIndex: state.activeBidderIndex,
+      bidDirection: state.bidDirection,
+      challengeOutcome: state.challengeOutcome,
+      gameStatus: state.gameStatus,
+      timerRemaining: timerRemaining,
+      timestamp: Date.now()
+    };
+    localStorage.setItem('goose_offline_game_state', JSON.stringify(session));
+  } catch (e) {
+    console.error('State save error:', e);
+  }
+}
+
+// Слушатель beforeunload
+window.addEventListener('beforeunload', saveState);
+
+// Восстановление состояния при загрузке страницы
+function loadState() {
+  // Загружаем список прочитанных вопросов
+  try {
+    const read = localStorage.getItem('goose_read_questions');
+    if (read) state.readQuestionKeys = JSON.parse(read);
+  } catch (e) {}
+
+  updateHistoryCountBadge();
+
+  // Проверяем наличие активной сохраненной сессии
+  try {
+    const saved = localStorage.getItem('goose_offline_game_state');
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (parsed && parsed.players && parsed.players.length > 0) {
+        // Показываем кнопку "Продолжить партию"
+        document.getElementById('btnResumeGame').classList.remove('hidden');
+        
+        // Если перезагрузились прямо посреди игры, восстанавливаем экран
+        if (parsed.screen && parsed.screen !== 'welcome' && parsed.screen !== 'setup') {
+          Object.assign(state, parsed);
+          showScreen(parsed.screen);
+          if (state.screen === 'bidding') {
+            renderBiddingScreen();
+          } else if (state.screen === 'question_select') {
+            renderQuestionSelectScreen();
+          } else if (state.screen === 'category_select') {
+            renderCategoryDraft();
+          } else if (state.screen === 'resolved') {
+            renderResolvedScreen();
+          }
+          return;
+        }
+      }
+    }
+  } catch (e) {
+    console.error('State load error:', e);
+  }
+}
+
+// --- УЧЁТ И ИСТОРИЯ ПРОЧИТАННЫХ ВОПРОСОВ ---
+function recordQuestionRead(card, qIdx) {
+  if (!card || qIdx < 0) return;
+  const key = card.id + '_' + qIdx;
+  const q = card.questions[qIdx];
+
+  // 1. Ключи
+  if (!state.readQuestionKeys.includes(key)) {
+    state.readQuestionKeys.push(key);
+    try {
+      localStorage.setItem('goose_read_questions', JSON.stringify(state.readQuestionKeys));
+    } catch (e) {}
+  }
+
+  // 2. Детальная история
+  try {
+    const stored = localStorage.getItem('goose_read_questions_history');
+    let history = stored ? JSON.parse(stored) : [];
+    if (!history.some(h => h.id === key)) {
+      history.unshift({
+        id: key,
+        cardId: card.id,
+        category: card.category,
+        questionIndex: qIdx,
+        text: q.text,
+        answer: q.answer,
+        comment: q.comment,
+        timestamp: Date.now()
+      });
+      localStorage.setItem('goose_read_questions_history', JSON.stringify(history));
+    }
+  } catch (e) {}
+
+  updateHistoryCountBadge();
+}
+
+function updateHistoryCountBadge() {
+  document.getElementById('historyCount').innerText = state.readQuestionKeys.length;
+}
+
+// --- НАВИГАЦИЯ ПО ЭКРАНАМ ---
+function showScreen(screenId) {
+  state.screen = screenId;
+  const screens = [
+    'screenWelcome', 'screenSetup', 'screenCategorySelect',
+    'screenQuestionSelect', 'screenBidding', 'screenResolved',
+    'screenGameOver', 'screenHistory', 'screenDecks'
+  ];
+  screens.forEach(s => {
+    document.getElementById(s).classList.add('hidden');
+  });
+
+  const target = document.getElementById('screen' + screenId.charAt(0).toUpperCase() + screenId.slice(1)) || document.getElementById(screenId);
+  if (target) target.classList.remove('hidden');
+
+  saveState();
+}
+
+// --- ИГРОВАЯ ЛОГИКА ---
+function startSetup() {
+  renderSetupPlayerList();
+  showScreen('setup');
+}
+
+function renderSetupPlayerList() {
+  const container = document.getElementById('setupPlayerList');
+  container.innerHTML = '';
+  state.players.forEach((p, idx) => {
+    const div = document.createElement('div');
+    div.className = 'player-tag';
+    div.innerHTML = `
+      <div style="display:flex; align-items:center;">
+        <span class="player-dot" style="background:${p.color}"></span>
+        <span style="font-weight:900; font-size:13px;">${p.name}</span>
+      </div>
+      ${state.players.length > 2 ? `<button class="btn btn-rose" style="padding:2px 6px;" onclick="removePlayer(${idx})">✕</button>` : ''}
+    `;
+    container.appendChild(div);
+  });
+}
+
+function addPlayer() {
+  const input = document.getElementById('newPlayerName');
+  const name = input.value.trim();
+  if (!name) return;
+  if (state.players.length >= 8) {
+    alert('Максимум 8 игроков!');
+    return;
+  }
+  const colors = ['#EC4899', '#22D3EE', '#10B981', '#F59E0B', '#8B5CF6', '#EF4444', '#3B82F6', '#14B8A6'];
+  state.players.push({
+    id: String(Date.now()),
+    name: name,
+    penalties: 0,
+    score: 0,
+    color: colors[state.players.length % colors.length]
+  });
+  input.value = '';
+  renderSetupPlayerList();
+  saveState();
+}
+
+function removePlayer(idx) {
+  if (state.players.length <= 2) return;
+  state.players.splice(idx, 1);
+  renderSetupPlayerList();
+  saveState();
+}
+
+function launchGame() {
+  // Сбрасываем штрафы
+  state.players.forEach(p => { p.penalties = 0; });
+  state.playedCardIds = [];
+  generateCategoryDraft();
+}
+
+function generateCategoryDraft() {
+  const unplayed = DEFAULT_CARDS.filter(c => !state.playedCardIds.includes(c.id));
+  const pool = unplayed.length >= 3 ? unplayed : DEFAULT_CARDS;
+  const shuffled = [...pool].sort(() => 0.5 - Math.random());
+  state.categoriesDraft = shuffled.slice(0, 3);
+  renderCategoryDraft();
+  showScreen('categorySelect');
+}
+
+function renderCategoryDraft() {
+  const container = document.getElementById('categoryDraftList');
+  container.innerHTML = '';
+  state.categoriesDraft.forEach(card => {
+    const div = document.createElement('div');
+    div.className = 'card';
+    div.style.cursor = 'pointer';
+    div.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size:16px; font-weight:900; text-transform:uppercase;">${card.category}</span>
+        <span class="badge badge-yellow">Лимит: ${card.penalties || 4}</span>
+      </div>
+      <p style="font-size:11px; font-weight:700; color:#555; margin-top:4px;">Нажмите, чтобы выбрать эту карту</p>
+    `;
+    div.onclick = () => selectCategoryCard(card);
+    container.appendChild(div);
+  });
+}
+
+function selectCategoryCard(card) {
+  state.selectedCard = card;
+  state.playedCardIds.push(card.id);
+  
+  // Проверяем прочитанные вопросы на этой карте
+  state.questionsPlayed = card.questions.map((q, idx) => {
+    return state.readQuestionKeys.includes(card.id + '_' + idx);
+  });
+
+  // Если все уже прочитаны, сбрасываем для этой карты
+  if (state.questionsPlayed.every(p => p === true)) {
+    state.questionsPlayed = new Array(6).fill(false);
+  }
+
+  state.currentQuestionIndex = -1;
+  renderQuestionSelectScreen();
+  showScreen('questionSelect');
+}
+
+function renderQuestionSelectScreen() {
+  if (!state.selectedCard) return;
+  document.getElementById('currentCardCategory').innerText = state.selectedCard.category;
+  document.getElementById('penaltyLimitLabel').innerText = 'Лимит штрафов: ' + (state.selectedCard.penalties || 4);
+
+  const grid = document.getElementById('questionsGrid');
+  grid.innerHTML = '';
+
+  state.selectedCard.questions.forEach((q, idx) => {
+    const isPlayed = state.questionsPlayed[idx];
+    const btn = document.createElement('button');
+    btn.className = 'q-btn ' + (isPlayed ? 'played' : '');
+    btn.disabled = isPlayed;
+    btn.innerHTML = `
+      <span class="q-num">${idx + 1}</span>
+      <span style="flex:1;">${q.text}</span>
+      ${isPlayed ? '<span class="badge" style="background:#ccc; font-size:9px;">Сыгран</span>' : ''}
+    `;
+    btn.onclick = () => selectQuestion(idx);
+    grid.appendChild(btn);
+  });
+
+  renderMiniScoreboard();
+}
+
+function renderMiniScoreboard() {
+  const sb = document.getElementById('scoreBoardMini');
+  if (!sb) return;
+  sb.innerHTML = '<div style="font-size:10px; font-weight:900; text-transform:uppercase; margin-bottom:4px;">Счёт штрафов:</div>';
+  const limit = state.selectedCard ? (state.selectedCard.penalties || 4) : 4;
+  
+  const row = document.createElement('div');
+  row.style.display = 'flex';
+  row.style.gap = '6px';
+  row.style.flexWrap = 'wrap';
+
+  state.players.forEach(p => {
+    const span = document.createElement('span');
+    span.className = 'badge';
+    span.style.background = p.penalties >= limit ? '#EF4444' : '#FFF';
+    span.style.color = p.penalties >= limit ? '#FFF' : '#000';
+    span.innerHTML = `<span class="player-dot" style="background:${p.color}"></span> ${p.name}: <strong>${p.penalties}/${limit}</strong>`;
+    row.appendChild(span);
+  });
+  sb.appendChild(row);
+}
+
+function selectQuestion(idx) {
+  if (state.questionsPlayed[idx]) return;
+  state.currentQuestionIndex = idx;
+  state.bids = [];
+  state.bidDirection = 'up';
+  state.activeBidderIndex = Math.floor(Math.random() * state.players.length);
+
+  // Фиксируем в реестр прочитанных вопросов!
+  recordQuestionRead(state.selectedCard, idx);
+
+  renderBiddingScreen();
+  showScreen('bidding');
+  resetTimer();
+}
+
+function renderBiddingScreen() {
+  if (!state.selectedCard || state.currentQuestionIndex < 0) return;
+  const q = state.selectedCard.questions[state.currentQuestionIndex];
+  document.getElementById('biddingCategory').innerText = state.selectedCard.category;
+  document.getElementById('biddingQuestionText').innerText = q.text;
+  
+  const dirBadge = document.getElementById('bidDirectionBadge');
+  dirBadge.innerText = state.bidDirection === 'up' ? 'ВВЕРХ ↗' : 'ВНИЗ ↘';
+  dirBadge.style.background = state.bidDirection === 'up' ? 'var(--accent-pink)' : 'var(--accent-cyan)';
+
+  const activeP = state.players[state.activeBidderIndex];
+  document.getElementById('activePlayerName').innerHTML = `<span class="player-dot" style="background:${activeP.color}"></span> ${activeP.name}`;
+
+  const lastBidInfo = document.getElementById('lastBidInfo');
+  if (state.bids.length > 0) {
+    const last = state.bids[state.bids.length - 1];
+    lastBidInfo.innerText = 'Текущая ставка: ' + last.value + ' (' + last.playerName + ')';
+  } else {
+    lastBidInfo.innerText = 'Ставок нет (первый ход)';
+  }
+
+  // История ставок
+  const log = document.getElementById('bidLog');
+  log.innerHTML = '';
+  if (state.bids.length === 0) {
+    log.innerHTML = '<span style="font-size:10px; color:#888; text-align:center;">Ожидание первой ставки...</span>';
+  } else {
+    state.bids.forEach(b => {
+      const item = document.createElement('div');
+      item.className = 'bid-item';
+      item.innerHTML = `<span>${b.playerName}</span><strong style="color:var(--accent-pink);">${b.value}</strong>`;
+      log.appendChild(item);
+    });
+    log.scrollTop = log.scrollHeight;
+  }
+
+  // Показ продвинутых кнопок
+  document.getElementById('advancedControls').style.display = state.gameMode === 'advanced' ? 'flex' : 'none';
+  document.getElementById('bidInput').value = '';
+  document.getElementById('bidInput').focus();
+}
+
+function quickAddBid(delta) {
+  const input = document.getElementById('bidInput');
+  let current = parseInt(input.value) || 0;
+  if (state.bids.length > 0 && !input.value) {
+    current = state.bids[state.bids.length - 1].value;
+  }
+  input.value = current + delta;
+}
+
+function submitBid() {
+  const input = document.getElementById('bidInput');
+  const val = parseInt(input.value);
+  if (isNaN(val)) {
+    alert('Введите число!');
+    return;
+  }
+
+  if (state.bids.length > 0) {
+    const lastVal = state.bids[state.bids.length - 1].value;
+    if (state.bidDirection === 'up' && val <= lastVal) {
+      alert('Ставка должна быть СТРОГО БОЛЬШЕ ' + lastVal + '!');
+      return;
+    }
+    if (state.bidDirection === 'down' && val >= lastVal) {
+      alert('Ставка должна быть СТРОГО МЕНЬШЕ ' + lastVal + '!');
+      return;
+    }
+  }
+
+  const activeP = state.players[state.activeBidderIndex];
+  state.bids.push({
+    playerId: activeP.id,
+    playerName: activeP.name,
+    value: val
+  });
+
+  // Передаем ход следующему игроку (не выбывшему)
+  passTurn();
+  renderBiddingScreen();
+  resetTimer();
+  saveState();
+}
+
+function passTurn() {
+  const limit = state.selectedCard ? (state.selectedCard.penalties || 4) : 4;
+  let attempts = 0;
+  do {
+    state.activeBidderIndex = (state.activeBidderIndex + 1) % state.players.length;
+    attempts++;
+  } while (state.players[state.activeBidderIndex].penalties >= limit && attempts < state.players.length);
+}
+
+// --- ТАЙМЕР 30 СЕКУНД ---
+function resetTimer() {
+  clearInterval(timerInterval);
+  timerRemaining = 30;
+  timerRunning = true;
+  updateTimerUI();
+
+  timerInterval = setInterval(() => {
+    if (!timerRunning) return;
+    timerRemaining--;
+    updateTimerUI();
+
+    if (timerRemaining <= 0) {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      onTimerExpire();
+    }
+  }, 1000);
+}
+
+function updateTimerUI() {
+  document.getElementById('timerDisplay').innerText = timerRemaining;
+  const pct = (timerRemaining / 30) * 100;
+  document.getElementById('timerFill').style.width = pct + '%';
+  document.getElementById('btnTimerToggle').innerText = timerRunning ? 'Пауза' : 'Старт';
+}
+
+function toggleTimer() {
+  timerRunning = !timerRunning;
+  updateTimerUI();
+}
+
+function onTimerExpire() {
+  const activeP = state.players[state.activeBidderIndex];
+  alert('Время вышло! Игрок ' + activeP.name + ' получает 1 штрафное очко!');
+  activeP.penalties++;
+  passTurn();
+  renderBiddingScreen();
+  resetTimer();
+  saveState();
+}
+
+// --- ВЫЗОВ "ОТВЕЧАЕТ АЛЕКСАНДР ГУСЬ!" ---
+function handleChallenge() {
+  if (state.bids.length === 0) {
+    alert('Сначала нужно сделать хотя бы одну ставку!');
+    return;
+  }
+
+  clearInterval(timerInterval);
+  const challenger = state.players[state.activeBidderIndex];
+  const lastBid = state.bids[state.bids.length - 1];
+  const bidder = state.players.find(p => p.id === lastBid.playerId) || { name: lastBid.playerName };
+
+  const q = state.selectedCard.questions[state.currentQuestionIndex];
+  const actualAnswer = parseFloat(q.answer.replace(/\s+/g, '').replace(/,/g, '.'));
+  const lastBidVal = lastBid.value;
+
+  // Фиксируем прочитанный вопрос
+  recordQuestionRead(state.selectedCard, state.currentQuestionIndex);
+
+  let loserName = '';
+  let reason = '';
+
+  if (state.bidDirection === 'up') {
+    if (lastBidVal <= actualAnswer) {
+      // Ставка верна, усомнившийся неправ!
+      challenger.penalties++;
+      loserName = challenger.name;
+      reason = `Ставка ${lastBidVal} оказалась НЕ БОЛЬШЕ истинного значения (${actualAnswer})! ${bidder.name} был прав. ${challenger.name} получает 1 штраф.`;
+    } else {
+      // Ставка превысила реальность, сделавший ставку неправ!
+      const bidderPlayer = state.players.find(p => p.id === lastBid.playerId);
+      if (bidderPlayer) bidderPlayer.penalties++;
+      loserName = bidder.name;
+      reason = `Ставка ${lastBidVal} ПРЕВЫСИЛА истинное значение (${actualAnswer})! ${bidder.name} получает 1 штраф.`;
+    }
+  } else {
+    // ВНИЗ
+    if (lastBidVal >= actualAnswer) {
+      challenger.penalties++;
+      loserName = challenger.name;
+      reason = `Ставка ${lastBidVal} оказалась НЕ МЕНЬШЕ (${actualAnswer}). ${challenger.name} получает 1 штраф.`;
+    } else {
+      const bidderPlayer = state.players.find(p => p.id === lastBid.playerId);
+      if (bidderPlayer) bidderPlayer.penalties++;
+      loserName = bidder.name;
+      reason = `Ставка ${lastBidVal} оказалась НИЖЕ значения (${actualAnswer}). ${bidder.name} получает 1 штраф.`;
+    }
+  }
+
+  state.challengeOutcome = {
+    actualAnswer: actualAnswer,
+    reason: reason,
+    comment: q.comment
+  };
+
+  renderResolvedScreen();
+  showScreen('resolved');
+  saveState();
+}
+
+function handleExactMatch() {
+  if (state.bids.length === 0) return;
+  clearInterval(timerInterval);
+  const challenger = state.players[state.activeBidderIndex];
+  const q = state.selectedCard.questions[state.currentQuestionIndex];
+  const actualAnswer = parseFloat(q.answer.replace(/\s+/g, '').replace(/,/g, '.'));
+
+  recordQuestionRead(state.selectedCard, state.currentQuestionIndex);
+
+  // Списываем 2 штрафа
+  challenger.penalties = Math.max(0, challenger.penalties - 2);
+
+  state.challengeOutcome = {
+    actualAnswer: actualAnswer,
+    reason: `ТОЧНОЕ ПОПАДАНИЕ! ${challenger.name} угадал точный ответ (${actualAnswer}) и списывает 2 штрафных очка!`,
+    comment: q.comment
+  };
+
+  renderResolvedScreen();
+  showScreen('resolved');
+  saveState();
+}
+
+function renderResolvedScreen() {
+  if (!state.challengeOutcome) return;
+  document.getElementById('resolvedActualAnswer').innerText = state.challengeOutcome.actualAnswer;
+  document.getElementById('resolvedReasonText').innerText = state.challengeOutcome.reason;
+  document.getElementById('resolvedCommentText').innerText = '«' + (state.challengeOutcome.comment || '') + '»';
+
+  // Список игроков
+  const list = document.getElementById('resolvedPlayersList');
+  list.innerHTML = '<div style="font-size:10px; font-weight:900; text-transform:uppercase; margin-bottom:6px;">Текущий счет штрафов:</div>';
+  const limit = state.selectedCard ? (state.selectedCard.penalties || 4) : 4;
+  
+  state.players.forEach(p => {
+    const div = document.createElement('div');
+    div.className = 'player-tag';
+    div.innerHTML = `
+      <span style="font-weight:900;"><span class="player-dot" style="background:${p.color}"></span> ${p.name}</span>
+      <strong style="color:${p.penalties >= limit ? '#EF4444' : '#000'}">${p.penalties} / ${limit}</strong>
+    `;
+    list.appendChild(div);
+  });
+}
+
+function nextQuestion() {
+  // Отмечаем вопрос как сыгранный
+  state.questionsPlayed[state.currentQuestionIndex] = true;
+
+  const limit = state.selectedCard ? (state.selectedCard.penalties || 4) : 4;
+  const survivors = state.players.filter(p => p.penalties < limit);
+
+  // Если все вопросы на карте сыграны или остался 1 игрок -> конец раунда карты
+  if (survivors.length <= 1 || state.questionsPlayed.every(p => p === true)) {
+    renderGameOverScreen();
+    showScreen('gameOver');
+  } else {
+    renderQuestionSelectScreen();
+    showScreen('questionSelect');
+  }
+  saveState();
+}
+
+function renderGameOverScreen() {
+  document.getElementById('gameOverCardDesc').innerText = 'Карта «' + state.selectedCard.category + '» завершена';
+  const res = document.getElementById('gameOverResults');
+  res.innerHTML = '<div style="font-size:11px; font-weight:900; text-transform:uppercase; margin-bottom:6px;">Итоги раунда:</div>';
+  const limit = state.selectedCard.penalties || 4;
+
+  state.players.forEach(p => {
+    const isEliminated = p.penalties >= limit;
+    const div = document.createElement('div');
+    div.className = 'player-tag';
+    div.innerHTML = `
+      <span><span class="player-dot" style="background:${p.color}"></span> ${p.name}</span>
+      <span class="badge ${isEliminated ? 'badge-rose' : 'badge-yellow'}">${isEliminated ? 'ВЫБЫЛ' : p.penalties + ' штрафов'}</span>
+    `;
+    res.appendChild(div);
+  });
+}
+
+// --- РЕЕСТР ПРОЧИТАННЫХ ВОПРОСОВ (ЭКРАН) ---
+function openHistoryScreen() {
+  renderHistoryList();
+  showScreen('history');
+}
+
+function renderHistoryList(filterQuery = '') {
+  const container = document.getElementById('historyItemsList');
+  container.innerHTML = '';
+
+  let history = [];
+  try {
+    const stored = localStorage.getItem('goose_read_questions_history');
+    if (stored) history = JSON.parse(stored);
+  } catch (e) {}
+
+  const filtered = history.filter(item => {
+    if (!filterQuery) return true;
+    const q = filterQuery.toLowerCase();
+    return item.text.toLowerCase().includes(q) || item.category.toLowerCase().includes(q) || String(item.answer).toLowerCase().includes(q);
+  });
+
+  if (filtered.length === 0) {
+    container.innerHTML = '<div class="card" style="text-align:center; padding:20px; font-weight:700;">Реестр пуст или ничего не найдено</div>';
+    return;
+  }
+
+  filtered.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.padding = '10px';
+    card.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="badge badge-yellow">${item.category}</span>
+        <span style="font-size:9px; color:#666;">${new Date(item.timestamp || Date.now()).toLocaleDateString('ru-RU')}</span>
+      </div>
+      <p style="font-size:12px; font-weight:900; margin:6px 0;">${item.text}</p>
+      <div style="font-size:11px; font-weight:800; color:var(--accent-pink);">Ответ: <strong>${item.answer}</strong></div>
+      ${item.comment ? `<p style="font-size:10px; font-style:italic; color:#555; margin-top:4px;">💬 ${item.comment}</p>` : ''}
+    `;
+    container.appendChild(card);
+  });
+}
+
+function clearAllHistory() {
+  if (confirm('Сбросить весь реестр прочитанных вопросов? Они снова будут появляться в играх.')) {
+    localStorage.removeItem('goose_read_questions');
+    localStorage.removeItem('goose_read_questions_history');
+    state.readQuestionKeys = [];
+    updateHistoryCountBadge();
+    renderHistoryList();
+  }
+}
+
+// --- БИБЛИОТЕКА КОЛОД ---
+function openDecksScreen() {
+  const container = document.getElementById('decksListContainer');
+  container.innerHTML = '';
+  DEFAULT_CARDS.forEach((c, idx) => {
+    const div = document.createElement('div');
+    div.className = 'card';
+    div.style.padding = '8px 12px';
+    div.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-weight:900; font-size:13px;">${idx + 1}. ${c.category}</span>
+        <span class="badge badge-yellow">Штрафов: ${c.penalties || 4}</span>
+      </div>
+      <div style="font-size:10px; color:#555; margin-top:2px;">6 числовых вопросов</div>
+    `;
+    container.appendChild(div);
+  });
+  showScreen('decks');
+}
+
+// --- НАЗНАЧЕНИЕ КНОПОК ---
+document.getElementById('btnStartSetup').onclick = startSetup;
+document.getElementById('btnAddPlayer').onclick = addPlayer;
+document.getElementById('btnLaunchGame').onclick = launchGame;
+document.getElementById('btnSubmitBid').onclick = submitBid;
+document.getElementById('btnChallenge').onclick = handleChallenge;
+document.getElementById('btnExactMatch').onclick = handleExactMatch;
+document.getElementById('btnNextQuestion').onclick = nextQuestion;
+document.getElementById('btnNewRoundFromGameOver').onclick = generateCategoryDraft;
+
+document.getElementById('btnHeaderMenu').onclick = () => {
+  if (confirm('Вернуться в главное меню? Текущее состояние партии сохранится.')) {
+    saveState();
+    showScreen('welcome');
+  }
+};
+document.getElementById('btnHeaderRules').onclick = () => document.getElementById('rulesModal').classList.remove('hidden');
+document.getElementById('btnHeaderHistory').onclick = openHistoryScreen;
+document.getElementById('btnOpenHistory').onclick = openHistoryScreen;
+document.getElementById('btnCloseHistory').onclick = () => showScreen('welcome');
+document.getElementById('btnClearHistory').onclick = clearAllHistory;
+
+document.getElementById('btnOpenDecks').onclick = openDecksScreen;
+document.getElementById('btnCloseDecks').onclick = () => showScreen('welcome');
+
+document.getElementById('btnTimerToggle').onclick = toggleTimer;
+document.getElementById('btnTimerReset').onclick = resetTimer;
+
+document.getElementById('btnResumeGame').onclick = () => {
+  try {
+    const saved = localStorage.getItem('goose_offline_game_state');
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      Object.assign(state, parsed);
+      showScreen(parsed.screen || 'categorySelect');
+      if (state.screen === 'bidding') renderBiddingScreen();
+      else if (state.screen === 'question_select') renderQuestionSelectScreen();
+      else if (state.screen === 'category_select') renderCategoryDraft();
+      else if (state.screen === 'resolved') renderResolvedScreen();
+    }
+  } catch (e) {}
+};
+
+// Режим игры
+document.getElementById('btnModeNormal').onclick = () => {
+  state.gameMode = 'normal';
+  document.getElementById('btnModeNormal').className = 'btn btn-pink';
+  document.getElementById('btnModeAdvanced').className = 'btn';
+  document.getElementById('modeDesc').innerText = 'Классические правила: ставки только растут («ВВЕРХ»), спор выигрывает либо назвавший, либо усомнившийся.';
+};
+document.getElementById('btnModeAdvanced').onclick = () => {
+  state.gameMode = 'advanced';
+  document.getElementById('btnModeNormal').className = 'btn';
+  document.getElementById('btnModeAdvanced').className = 'btn btn-pink';
+  document.getElementById('modeDesc').innerText = 'Продвинутый режим: можно менять направление ставок («ВНИЗ») и нажимать «Точное попадание» (-2 штрафа)!';
+};
+
+document.getElementById('btnToggleDirection').onclick = () => {
+  state.bidDirection = state.bidDirection === 'up' ? 'down' : 'up';
+  document.getElementById('btnToggleDirection').innerText = state.bidDirection === 'up' ? 'Сменить на ВНИЗ ↘' : 'Сменить на ВВЕРХ ↗';
+  renderBiddingScreen();
+};
+
+document.getElementById('historySearch').oninput = (e) => {
+  renderHistoryList(e.target.value);
+};
+
+// Enter для ставки и добавления игроков
+document.getElementById('bidInput').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') submitBid();
+});
+document.getElementById('newPlayerName').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') addPlayer();
+});
+
+// Инициализация при старте
+loadState();
+</script>
+</body>
+</html>
