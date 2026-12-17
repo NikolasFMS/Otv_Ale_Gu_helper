@@ -1,7 +1,33 @@
-import { defineConfig } from 'vite';
+import fs from 'node:fs';
+import path from 'node:path';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
+
+/**
+ * Mirrors the compiled `dist/` bundle into `docs/` after production builds
+ * so GitHub Pages "Deploy from a branch" (main -> /docs) works out of the box
+ * without requiring manual build steps.
+ */
+function mirrorDistToDocsPlugin(): Plugin {
+  return {
+    name: 'mirror-dist-to-docs',
+    apply: 'build',
+    enforce: 'post',
+    closeBundle: {
+      sequential: true,
+      order: 'post',
+      handler() {
+        const distDir = path.resolve(process.cwd(), 'dist');
+        const docsDir = path.resolve(process.cwd(), 'docs');
+        if (!fs.existsSync(distDir)) return;
+        fs.rmSync(docsDir, { recursive: true, force: true });
+        fs.cpSync(distDir, docsDir, { recursive: true });
+      },
+    },
+  };
+}
 
 export default defineConfig({
   base: './',
@@ -21,6 +47,7 @@ export default defineConfig({
         id: './alexander-goose-quiz',
         name: 'Отвечает Александр Гусь',
         short_name: 'Алекс Гусь',
+        lang: 'ru',
         description:
           'Оффлайн-викторина на блеф, ставки и числовую интуицию — 60 категорий и 360 вопросов.',
         theme_color: '#F8BB0B',
@@ -90,6 +117,7 @@ export default defineConfig({
         type: 'module',
       },
     }),
+    mirrorDistToDocsPlugin(),
   ],
   server: {
     port: 3000,
