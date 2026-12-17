@@ -1,0 +1,15 @@
+{
+  "name": "alexander-goose-quiz",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port=3000 --host=0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --port=3000 --host=0.0.0.0",
+    "lint": "node -e \"import('fs').then(fs => { const html = fs.readFileSync('index.html', 'utf8'); const m = html.match(/<script>([\\s\\S]*)<\\/script>/); if (!m) throw new Error('Missing script'); new Function(m[1]); console.log('OK'); })\""
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}
